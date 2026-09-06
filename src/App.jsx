@@ -7,6 +7,7 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 // Pages
 import Home from "./pages/Home";
 import LoginPage from "./pages/Login";
+import RoleSelect from "./pages/RoleSelect";
 import NotFound from "./pages/NotFound";
 
 // Admin layout & pages (Insurance Company)
@@ -48,6 +49,7 @@ export default function App() {
               {/* ── Public routes ────────────────────────────── */}
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<LoginPage />} />
+              <Route path="/roles" element={<RoleSelect />} />
 
               {/* ── Protected: Insurance Admin portal ──────── */}
               <Route

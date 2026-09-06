@@ -336,6 +336,9 @@ export default function Home() {
   const { lang, setLanguage } = useLanguage();
   const [selectedCrop, setSelectedCrop] = useState('Paddy');
   const [selectedZoneId, setSelectedZoneId] = useState('north');
+  const [mapZoom, setMapZoom] = useState(1);
+  const [mapView, setMapView] = useState('Crop Type');
+  const [activePin, setActivePin] = useState('Indo-Gangetic Basin (Paddy / Wheat)');
 
   const currentCrop = cropCatalog[selectedCrop] || cropCatalog.Paddy;
   const currentZone = agroZones.find(z => z.id === selectedZoneId) || agroZones[0];
@@ -356,10 +359,11 @@ export default function Home() {
             <a href="#home" className="landing-header__nav-active">Home</a>
             <a href="#insurance">Insurance Schemes</a>
             <a href="#how-it-works">How It Works</a>
-            <a href="#zones">Farming Zones</a>
-            <a href="#features">Features</a>
+            <a href="#farming-map">Farming Map</a>
             <a href="#stakeholders">Stakeholders</a>
+            <a href="#features">Features</a>
             <a href="#impact">Impact</a>
+            <a href="#crops-3d">3D Crops</a>
           </nav>
           <div className="landing-header__actions">
             <div className="landing-lang-switch">
@@ -393,6 +397,10 @@ export default function Home() {
                 हिन्दी
               </button>
             </div>
+            <Link to="/roles" className="landing-btn landing-btn--outline landing-btn--sm" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, borderColor: 'var(--color-brand)' }}>
+              <Icon name="users" size={15} />
+              <span>Select Profile</span>
+            </Link>
             <Link to="/login" className="landing-btn landing-btn--primary landing-btn--sm">
               <Icon name="user" size={16} />
               <span>Login</span>
@@ -416,9 +424,12 @@ export default function Home() {
                 AI-powered crop monitoring and insurance intelligence for stronger farmers, transparent claims and a resilient India.
               </p>
               <div className="landing-hero__ctas">
-                <Link to="/login" className="landing-btn landing-btn--primary">
-                  <span>Get Started</span>
+                <Link to="/roles" className="landing-btn landing-btn--primary">
+                  <span>Get Started (Select Profile)</span>
                   <Icon name="arrowRight" size={16} />
+                </Link>
+                <Link to="/login" className="landing-btn landing-btn--outline">
+                  <span>Login Portal</span>
                 </Link>
                 <button className="landing-btn landing-btn--outline">
                   <div className="landing-play-icon">
@@ -529,7 +540,322 @@ export default function Home() {
           </article>
         </div>
 
-        {/* ── AGRO-CLIMATIC COVERAGE ZONES (INTERACTIVE MAP) ─ */}
+        {/* ── MAP & STAKEHOLDERS (DUAL GRID) ── */}
+        <section className="landing-dual-grid" id="farming-map">
+          {/* Card 3: Farming Map & Crop Insights */}
+          <article className="landing-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div>
+              {/* Header */}
+              <div className="landing-card__header">
+                <div className="landing-card__icon-title">
+                  <div className="landing-card__icon" style={{ background: '#ecf0e8', color: '#152d19' }}>
+                    <Icon name="mapPin" size={20} />
+                  </div>
+                  <div>
+                    <h2>Farming Map &amp; Crop Insights</h2>
+                    <p>Explore crop patterns across India</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Map Simulation Container */}
+              <div
+                style={{
+                  position: 'relative',
+                  backgroundColor: '#e9f2fb',
+                  borderRadius: 16,
+                  border: '1px solid #d0e1f4',
+                  overflow: 'hidden',
+                  height: 310,
+                  display: 'flex',
+                  marginTop: 12,
+                }}
+              >
+                {/* Map Vector Representation (58% width) */}
+                <div
+                  style={{
+                    position: 'relative',
+                    width: '58%',
+                    height: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: 8,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 300 340"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.12))',
+                      transform: `scale(${mapZoom})`,
+                      transition: 'transform 0.3s ease',
+                    }}
+                  >
+                    {/* India Outline Path (Stylized Geometric) */}
+                    <path
+                      d="M140 20 L160 30 L180 50 L195 70 L215 85 L210 110 L235 125 L230 145 L200 150 L195 180 L180 200 L160 250 L145 285 L140 310 L135 285 L120 250 L95 210 L85 180 L70 160 L60 140 L75 110 L105 85 L125 50 Z"
+                      fill="#cadcb6"
+                      stroke="#9bbd7b"
+                      strokeWidth="2"
+                    />
+                    {/* Regional Agro Zones */}
+                    <path d="M110 90 Q 140 100 170 85 Q 160 130 120 120 Z" fill="#69a347" opacity="0.88" />
+                    <path d="M100 130 Q 150 140 180 135 Q 160 190 120 180 Z" fill="#e0b14c" opacity="0.88" />
+                    <path d="M120 190 Q 160 195 155 240 Q 130 250 120 210 Z" fill="#7fa655" opacity="0.88" />
+
+                    {/* Interactive Region Location Markers */}
+                    <g
+                      style={{ cursor: 'pointer' }}
+                      transform="translate(130, 95)"
+                      onClick={() => {
+                        setActivePin('Indo-Gangetic Basin (Paddy / Wheat)');
+                        setSelectedZoneId('north');
+                      }}
+                    >
+                      <circle cx="0" cy="0" r={activePin.includes('Indo-Gangetic') ? 9 : 7} fill="#18381c" />
+                      <circle cx="0" cy="0" r="3" fill="#ffffff" />
+                    </g>
+                    <g
+                      style={{ cursor: 'pointer' }}
+                      transform="translate(155, 125)"
+                      onClick={() => {
+                        setActivePin('Eastern Deltaic (Paddy / Jute)');
+                        setSelectedZoneId('east');
+                      }}
+                    >
+                      <circle cx="0" cy="0" r={activePin.includes('Eastern') ? 9 : 7} fill="#18381c" />
+                      <circle cx="0" cy="0" r="3" fill="#ffffff" />
+                    </g>
+                    <g
+                      style={{ cursor: 'pointer' }}
+                      transform="translate(115, 175)"
+                      onClick={() => {
+                        setActivePin('Deccan & Western Belt (Cotton / Millets)');
+                        setSelectedZoneId('west');
+                      }}
+                    >
+                      <circle cx="0" cy="0" r={activePin.includes('Deccan') ? 9 : 7} fill="#18381c" />
+                      <circle cx="0" cy="0" r="3" fill="#ffffff" />
+                    </g>
+                  </svg>
+
+                  {/* Zoom Controls */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 10,
+                      left: 10,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      backgroundColor: '#ffffff',
+                      borderRadius: 8,
+                      boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+                      border: '1px solid #e2e8f0',
+                      overflow: 'hidden',
+                      zIndex: 5,
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setMapZoom(prev => Math.min(prev + 0.15, 1.6))}
+                      style={{
+                        width: 28,
+                        height: 28,
+                        border: 'none',
+                        background: 'transparent',
+                        fontWeight: 'bold',
+                        cursor: 'pointer',
+                        fontSize: 16,
+                        color: 'var(--color-primary-container)',
+                      }}
+                    >
+                      +
+                    </button>
+                    <div style={{ height: 1, backgroundColor: '#e2e8f0' }} />
+                    <button
+                      type="button"
+                      onClick={() => setMapZoom(prev => Math.max(prev - 0.15, 0.85))}
+                      style={{
+                        width: 28,
+                        height: 28,
+                        border: 'none',
+                        background: 'transparent',
+                        fontWeight: 'bold',
+                        cursor: 'pointer',
+                        fontSize: 16,
+                        color: 'var(--color-primary-container)',
+                      }}
+                    >
+                      −
+                    </button>
+                  </div>
+
+                  {/* Bottom overlay badge */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: 8,
+                      left: 8,
+                      backgroundColor: 'rgba(255, 255, 255, 0.92)',
+                      backdropFilter: 'blur(6px)',
+                      borderRadius: 6,
+                      padding: '3px 8px',
+                      fontSize: 10,
+                      fontWeight: 600,
+                      color: 'var(--color-primary-container)',
+                      border: '1px solid rgba(226, 232, 240, 0.8)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      maxWidth: '90%',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    <Icon name="sprout" size={12} />
+                    <span>{activePin}</span>
+                  </div>
+                </div>
+
+                {/* Map Overlay Filter & Legend Details (42% width) */}
+                <div
+                  style={{
+                    width: '42%',
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                    backdropFilter: 'blur(8px)',
+                    borderLeft: '1px solid #e2e8f0',
+                    padding: '12px 14px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    fontSize: 11,
+                  }}
+                >
+                  <div>
+                    <label style={{ fontSize: 9, textTransform: 'uppercase', fontWeight: 800, color: '#94a3b8', display: 'block', marginBottom: 4 }}>
+                      Select View
+                    </label>
+                    <select
+                      value={mapView}
+                      onChange={(e) => setMapView(e.target.value)}
+                      style={{
+                        width: '100%',
+                        fontSize: 11,
+                        fontWeight: 700,
+                        padding: '4px 6px',
+                        borderRadius: 6,
+                        border: '1px solid #cbd5e1',
+                        backgroundColor: '#f8fafc',
+                        color: 'var(--color-primary-container)',
+                        outline: 'none',
+                        boxSizing: 'border-box',
+                      }}
+                    >
+                      <option>Crop Type</option>
+                      <option>Risk Index</option>
+                      <option>Yield Forecast</option>
+                    </select>
+
+                    {/* Legend */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px 8px', marginTop: 10, fontSize: 10, fontWeight: 600, color: '#334155' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#4f8a37', flexShrink: 0 }} />
+                        <span>Paddy</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#e8a338', flexShrink: 0 }} />
+                        <span>Wheat</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#f6cf45', flexShrink: 0 }} />
+                        <span>Maize</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#4d82cb', flexShrink: 0 }} />
+                        <span>Cotton</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#965ec9', flexShrink: 0 }} />
+                        <span>Sugarcane</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#8c948e', flexShrink: 0 }} />
+                        <span>Other</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Summary Metric */}
+                  <div style={{ paddingTop: 8, borderTop: '1px solid #f1f5f9' }}>
+                    <div style={{ fontSize: 9, fontWeight: 800, textTransform: 'uppercase', color: '#94a3b8' }}>
+                      Total Farming Area (Sample)
+                    </div>
+                    <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--color-primary-container)', lineHeight: 1.2 }}>
+                      12.4 M ha
+                    </div>
+                    <div style={{ fontSize: 10, color: '#64748b', marginTop: 2 }}>
+                      <strong style={{ color: 'var(--color-primary-container)' }}>Major:</strong> Paddy, Wheat, Cotton
+                    </div>
+                    <a
+                      href="#zones"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 4,
+                        width: '100%',
+                        marginTop: 8,
+                        backgroundColor: 'var(--color-primary-container)',
+                        color: '#ffffff',
+                        borderRadius: 6,
+                        padding: '6px 8px',
+                        fontWeight: 700,
+                        fontSize: 10,
+                        textDecoration: 'none',
+                        boxSizing: 'border-box',
+                      }}
+                    >
+                      <span>View Detailed Zones</span>
+                      <Icon name="arrowRight" size={12} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* Card 4: Our Stakeholders */}
+          <article className="landing-card" id="stakeholders" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div>
+              <div className="landing-card__header">
+                <div className="landing-card__icon-title">
+                  <div className="landing-card__icon" style={{ background: '#ecf0e8', color: '#152d19' }}>
+                    <Icon name="users" size={20} />
+                  </div>
+                  <div>
+                    <h2>Our Stakeholders</h2>
+                    <p>A unified platform for a stronger agricultural ecosystem.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="landing-stakeholders-grid" style={{ marginTop: 12 }}>
+                {stakeholders.map((s, i) => (
+                  <div key={i} className="landing-stakeholder-card" style={{ background: s.bg, borderColor: s.border, padding: '12px' }}>
+                    <div className="landing-stakeholder-card__icon"><Icon name={s.icon} size={16} /></div>
+                    <h3 style={{ fontSize: 13, marginBottom: 2 }}>{s.title}</h3>
+                    <p style={{ fontSize: 11 }}>{s.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
+        </section>
+
+        {/* ── AGRO-CLIMATIC COVERAGE ZONES (DETAILED SATELLITE RADAR) ─ */}
         <section className="landing-card" id="zones">
           <div className="landing-card__header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16 }}>
             <div className="landing-card__icon-title">
@@ -612,25 +938,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── STAKEHOLDERS ───────────────────── */}
-        <section className="landing-card" id="stakeholders">
-          <div className="landing-card__header">
-            <div className="landing-card__icon-title">
-              <div className="landing-card__icon" style={{ background: '#ecf0e8', color: '#152d19' }}><Icon name="users" size={20} /></div>
-              <div><h2>Our Stakeholders</h2><p>A unified platform for a stronger agricultural ecosystem.</p></div>
-            </div>
-          </div>
-          <div className="landing-stakeholders-grid">
-            {stakeholders.map((s, i) => (
-              <div key={i} className="landing-stakeholder-card" style={{ background: s.bg, borderColor: s.border }}>
-                <div className="landing-stakeholder-card__icon"><Icon name={s.icon} size={16} /></div>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* ── FEATURES + IMPACT ──────────────── */}
         <div className="landing-dual-grid">
           <article className="landing-card" id="features">
@@ -669,7 +976,7 @@ export default function Home() {
         </div>
 
         {/* ── 3D CROP EXPLORER ────────────────── */}
-        <section className="landing-card landing-3d-section">
+        <section className="landing-card landing-3d-section" id="crops-3d">
           <div className="landing-card__header landing-3d-section__header">
             <div className="landing-card__icon-title">
               <div className="landing-card__icon" style={{ background: '#152d19', color: '#fff' }}><Icon name="sprout" size={20} /></div>
@@ -688,7 +995,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="landing-3d-body">
+          <div className="landing-3d-body" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
             <div className="landing-3d-stage">
               <div className="landing-3d-stage__badge">
                 <span className="landing-3d-dot" />
@@ -715,6 +1022,53 @@ export default function Home() {
                 <span>View {currentCrop.name} Insurance Schemes</span>
                 <Icon name="arrowRight" size={14} />
               </Link>
+            </div>
+
+            {/* Right: Artistic Quotation & Rural Illustration Card */}
+            <div
+              style={{
+                background: 'linear-gradient(180deg, #f2f7ef 0%, #e4ede0 100%)',
+                borderRadius: 20,
+                padding: '20px 16px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                border: '1px solid #d5e5cf',
+                textAlign: 'center',
+                minHeight: 280,
+              }}
+            >
+              <div style={{ paddingTop: 8 }}>
+                <div style={{ width: 32, height: 32, margin: '0 auto 8px', color: 'var(--color-brand)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name="sprout" size={24} />
+                </div>
+                <p
+                  style={{
+                    fontFamily: 'Newsreader, serif',
+                    fontStyle: 'italic',
+                    fontSize: 15,
+                    color: '#1a2a1c',
+                    lineHeight: 1.5,
+                    margin: 0,
+                    padding: '0 8px',
+                  }}
+                >
+                  “Technology in every field. Trust in every harvest.”
+                </p>
+              </div>
+
+              {/* Etched style landscape artwork */}
+              <div style={{ width: '100%', marginTop: 16, paddingTop: 12, borderTop: '1px solid rgba(160, 211, 158, 0.4)' }}>
+                <svg viewBox="0 0 200 130" style={{ width: '100%', opacity: 0.85 }}>
+                  <path d="M0 80 Q 50 60 100 75 T 200 65 L 200 130 L 0 130 Z" fill="#c3dbb6" />
+                  <path d="M0 95 Q 60 85 120 100 T 200 90 L 200 130 L 0 130 Z" fill="#9dbf8b" />
+                  <path d="M20 98 Q 70 90 130 102" fill="none" stroke="#ffffff" strokeWidth="1.2" />
+                  <path d="M40 108 Q 90 100 160 112" fill="none" stroke="#ffffff" strokeWidth="1.2" />
+                  <polygon fill="#755239" points="140,78 152,68 164,78" />
+                  <rect x="143" y="78" width="18" height="12" fill="#d9c5b2" />
+                  <rect x="149" y="83" width="6" height="7" fill="#523924" />
+                </svg>
+              </div>
             </div>
           </div>
         </section>

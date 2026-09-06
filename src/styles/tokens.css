@@ -45,6 +45,8 @@
   --color-warning-light: rgba(243, 220, 150, 0.25);
   --color-error: #BA1A1A;
   --color-error-light: rgba(186, 26, 26, 0.10);
+  --color-severity-high: #B3453A;         /* Scoped: damage-level & risk badges only */
+  --color-severity-high-light: rgba(179, 69, 58, 0.10);
 
   /* ── Radius ───────────────────────────────────────────────── */
   --radius-card: 16px;

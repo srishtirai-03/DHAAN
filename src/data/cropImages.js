@@ -55,3 +55,27 @@ export function generateGeoTaggedPhotos(crop, gps, farmerId) {
     },
   ];
 }
+
+/**
+ * Get a pool of 8 pre-seeded field photos for the mock upload picker.
+ * Each entry cycles through existing crop images with deterministic IDs
+ * matching the rules in mocks/photoEvidenceRules.js.
+ */
+export function getFieldPhotos() {
+  const images = [
+    '/crops/rice.jpg',
+    '/crops/wheat.jpg',
+    '/crops/cotton.jpg',
+    '/crops/soybean.jpg',
+    '/crops/sugarcane.jpg',
+    '/crops/rice.jpg',
+    '/crops/wheat.jpg',
+    '/crops/cotton.jpg',
+  ];
+
+  return images.map((img, i) => ({
+    id: `photo-0${i + 1}`,
+    url: img,
+  }));
+}
+

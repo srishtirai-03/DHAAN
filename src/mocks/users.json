@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "username": "ramesh_owner",
+    "password": "dhaan123",
+    "name": "Ramesh Kumar",
+    "role": "owner",
+    "portal": "user",
+    "email": "ramesh@dhaan.in",
+    "village": "Chandpur",
+    "district": "Varanasi"
+  },
+  {
+    "id": 2,
+    "username": "sunita_renter",
+    "password": "dhaan123",
+    "name": "Sunita Devi",
+    "role": "renter",
+    "portal": "user",
+    "email": "sunita@dhaan.in",
+    "village": "Ramgarh",
+    "district": "Patna"
+  },
+  {
+    "id": 3,
+    "username": "arjun_worker",
+    "password": "dhaan123",
+    "name": "Arjun Singh",
+    "role": "worker",
+    "portal": "user",
+    "email": "arjun@dhaan.in",
+    "village": "Mohanpur",
+    "district": "Lucknow"
+  },
+  {
+    "id": 4,
+    "username": "admin_insurance",
+    "password": "admin123",
+    "name": "Priya Mehta",
+    "role": "insurance",
+    "portal": "admin",
+    "email": "priya@pmfby.gov.in",
+    "department": "PMFBY Insurance Division"
+  },
+  {
+    "id": 5,
+    "username": "admin_govt",
+    "password": "admin123",
+    "name": "Rajesh Sharma",
+    "role": "government",
+    "portal": "admin",
+    "email": "rajesh@agriculture.gov.in",
+    "department": "Ministry of Agriculture"
+  },
+  {
+    "id": 6,
+    "username": "admin",
+    "password": "admin123",
+    "name": "Admin User",
+    "role": "insurance",
+    "portal": "admin",
+    "email": "admin@dhaan.gov.in",
+    "department": "Agriculture Ministry"
+  }
+]

@@ -1,4 +1,5 @@
 import { createContext, useContext, useReducer, useCallback } from "react";
+import { useAuth } from "./AuthContext";
 import {
   farmers,
   insuranceApplications,
@@ -13,8 +14,6 @@ import {
 const AppContext = createContext(null);
 
 const initialState = {
-  isAuthenticated: false,
-  user: null,
   farmers: [...farmers],
   insurance: [...insuranceApplications],
   tickets: discrepancyTickets.map((t) => ({ ...t })),
@@ -27,16 +26,6 @@ const initialState = {
 
 function appReducer(state, action) {
   switch (action.type) {
-    case "LOGIN":
-      return {
-        ...state,
-        isAuthenticated: true,
-        user: { name: "Admin User", email: action.payload.email, role: "Admin" },
-      };
-
-    case "LOGOUT":
-      return { ...state, isAuthenticated: false, user: null };
-
     case "ASSIGN_AGENT": {
       const { ticketId, agentId } = action.payload;
       return {
@@ -102,14 +91,7 @@ function appReducer(state, action) {
 
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState);
-
-  const login = useCallback((email) => {
-    dispatch({ type: "LOGIN", payload: { email } });
-  }, []);
-
-  const logout = useCallback(() => {
-    dispatch({ type: "LOGOUT" });
-  }, []);
+  const auth = useAuth();
 
   const assignAgent = useCallback((ticketId, agentId) => {
     dispatch({ type: "ASSIGN_AGENT", payload: { ticketId, agentId } });
@@ -127,10 +109,13 @@ export function AppProvider({ children }) {
     dispatch({ type: "MARK_NOTIFICATION_READ", payload: id });
   }, []);
 
+  // Bridge: expose AuthContext fields so existing admin pages using useApp() still work
   const value = {
     ...state,
-    login,
-    logout,
+    isAuthenticated: auth.isAuthenticated,
+    user: auth.user || { name: "Admin User", email: "admin@dhaan.gov.in", role: "Admin" },
+    login: auth.login,
+    logout: auth.logout,
     assignAgent,
     startVerification,
     submitVerification,

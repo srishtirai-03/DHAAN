@@ -1,4 +1,4 @@
-do import { useMemo } from "react";
+import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, ClipboardCheck } from "lucide-react";
 import { useApp } from "../../context/AppContext";

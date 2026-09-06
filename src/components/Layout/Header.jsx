@@ -47,7 +47,7 @@ export default function Header() {
 
   const handleLogout = () => {
     logout();
-    navigate("/admin/login");
+    navigate("/login");
   };
 
   return (

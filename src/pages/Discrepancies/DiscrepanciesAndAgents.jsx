@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { AlertTriangle, UserCheck, Eye } from "lucide-react";
-import { useApp } from "../../context/AppContext";
+import { AlertTriangle, UserCheck } from "lucide-react";
 import TicketsListContent from "./TicketsListContent";
 import AgentsListContent from "./AgentsListContent";
 

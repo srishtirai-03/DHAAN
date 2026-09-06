@@ -1,0 +1,90 @@
+/* ============================================================
+   DHAAN — Design Token System
+   Agri-fintech palette: Deep botanical greens, editorial typography,
+   Material 3-inspired surface hierarchy.
+   ============================================================ */
+
+:root {
+  /* ── Brand Colors ─────────────────────────────────────────── */
+  --color-bg: #F8FAF6;
+  --color-sidebar: #152D19;
+  --color-brand: #152D19;
+  --color-brand-hover: #224727;
+  --color-brand-light: rgba(21, 45, 25, 0.08);
+  --color-brand-lighter: rgba(21, 45, 25, 0.04);
+
+  /* ── Accent Colors ────────────────────────────────────────── */
+  --color-accent-terracotta: #EAF49E;
+  --color-accent-terracotta-hover: #D8E37A;
+  --color-accent-terracotta-light: rgba(234, 244, 158, 0.15);
+  --color-accent-blue: #2E5C32;
+  --color-accent-blue-light: rgba(46, 92, 50, 0.12);
+  --color-accent-gold: #C49A3F;
+  --color-accent-sage: #537E37;
+  --color-accent-olive: #8EA85B;
+
+  /* ── Text Colors ──────────────────────────────────────────── */
+  --color-text-primary: #191C1A;
+  --color-text-secondary: #434842;
+  --color-text-muted: #737971;
+  --color-text-inverse: #FFFFFF;
+
+  /* ── Surface Colors ───────────────────────────────────────── */
+  --color-card: #FFFFFF;
+  --color-border: #DDE4D8;
+  --color-border-light: #ECF0E8;
+  --color-divider: #E1E3DF;
+  --color-surface-dim: #D8DBD7;
+  --color-surface-container: #ECEEEB;
+  --color-surface-container-high: #E7E9E5;
+
+  /* ── Semantic Colors ──────────────────────────────────────── */
+  --color-success: #2E5C32;
+  --color-success-light: rgba(46, 92, 50, 0.10);
+  --color-warning: #8D6708;
+  --color-warning-light: rgba(243, 220, 150, 0.25);
+  --color-error: #BA1A1A;
+  --color-error-light: rgba(186, 26, 26, 0.10);
+
+  /* ── Radius ───────────────────────────────────────────────── */
+  --radius-card: 16px;
+  --radius-card-sm: 12px;
+  --radius-card-lg: 24px;
+  --radius-pill: 9999px;
+  --radius-input: 8px;
+
+  /* ── Shadows (green-tinted, field-friendly) ─────────────── */
+  --shadow-card: 0 4px 20px -2px rgba(21, 45, 25, 0.04);
+  --shadow-card-hover: 0 4px 12px -2px rgba(21, 45, 25, 0.06), 0 2px 6px -1px rgba(21, 45, 25, 0.04);
+  --shadow-nav: 0 2px 8px rgba(21, 45, 25, 0.04);
+  --shadow-input-focus: 0 0 0 3px rgba(46, 92, 50, 0.15);
+  --shadow-modal: 0 12px 32px -4px rgba(21, 45, 25, 0.12), 0 4px 12px -2px rgba(21, 45, 25, 0.08);
+
+  /* ── Spacing (8pt baseline) ────────────────────────────────── */
+  --gap-grid: 24px;
+  --gap-section: 36px;
+  --gap-section-mobile: 24px;
+
+  /* ── Typography ───────────────────────────────────────────── */
+  --font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-family-serif: 'Newsreader', Georgia, serif;
+  --font-family-hand: 'Caveat', cursive;
+  --font-size-xs: 0.6875rem;     /* 11px */
+  --font-size-sm: 0.75rem;       /* 12px */
+  --font-size-base: 0.875rem;    /* 14px */
+  --font-size-lg: 1rem;          /* 16px */
+  --font-size-xl: 1.125rem;      /* 18px */
+  --font-size-2xl: 1.25rem;      /* 20px */
+  --font-size-3xl: 1.5rem;       /* 24px */
+  --font-size-4xl: 2rem;         /* 32px */
+  --font-size-hero: 3rem;        /* 48px */
+
+  /* ── Transitions ──────────────────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --max-width: 1280px;
+  --nav-height: 80px;
+}

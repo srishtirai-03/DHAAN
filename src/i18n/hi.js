@@ -40,6 +40,8 @@ const hi = {
     insurance: 'मेरा बीमा',
     timeline: 'फसल टाइमलाइन',
     crops: 'मेरी फसलें',
+    community: 'समुदाय',
+    archive: 'फसल संग्रह',
     profile: 'मेरी प्रोफ़ाइल',
   },
 

@@ -41,6 +41,7 @@ import {
 import { useApp } from "../../context/AppContext";
 import { getRuleForPhoto, photoCaptions, photoIdSequence } from "../../mocks/photoEvidenceRules";
 import { suggestDamage } from "../../services/mockDamageInference";
+import SmartCamera from "../../components/camera/SmartCamera";
 
 // ── Mock GPS coordinates for farmers ────────────────────────────
 const mockGPS = {
@@ -128,124 +129,8 @@ function formatDateTime(date) {
   }).format(date);
 }
 
-// =================================================================
-// LIVE CAMERA VIEWFINDER COMPONENT
-// Uses getUserMedia for a real-time camera feed. On capture, takes a
-// snapshot from the video stream. Falls back to <input capture> on
-// mobile where getUserMedia may be restricted.
-// =================================================================
-function CameraCapture({ onCapture, onClose }) {
-  const videoRef = useRef(null);
-  const canvasRef = useRef(null);
-  const streamRef = useRef(null);
-  const [cameraReady, setCameraReady] = useState(false);
-  const [cameraError, setCameraError] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-    async function startCamera() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false,
-        });
-        if (!mounted) { stream.getTracks().forEach(t => t.stop()); return; }
-        streamRef.current = stream;
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          videoRef.current.onloadedmetadata = () => {
-            videoRef.current.play();
-            setCameraReady(true);
-          };
-        }
-      } catch {
-        if (mounted) setCameraError(true);
-      }
-    }
-    startCamera();
-    return () => {
-      mounted = false;
-      if (streamRef.current) streamRef.current.getTracks().forEach(t => t.stop());
-    };
-  }, []);
-
-  const handleSnapshot = () => {
-    if (!videoRef.current || !canvasRef.current) return;
-    const video = videoRef.current;
-    const canvas = canvasRef.current;
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(video, 0, 0);
-    canvas.toBlob(blob => {
-      if (blob) {
-        const url = URL.createObjectURL(blob);
-        onCapture(url);
-      }
-    }, 'image/jpeg', 0.85);
-  };
-
-  const handleClose = () => {
-    if (streamRef.current) streamRef.current.getTracks().forEach(t => t.stop());
-    onClose();
-  };
-
-  // Fallback for browsers without getUserMedia — use file input with capture
-  if (cameraError) {
-    return (
-      <div className="fv-camera-fallback">
-        <p>Camera access unavailable. Use file capture instead:</p>
-        <label className="fv-btn fv-btn--primary fv-camera-fallback-label">
-          <Camera size={20} />
-          <span>Take Photo</span>
-          <input
-            type="file"
-            accept="image/*"
-            capture="environment"
-            style={{ display: 'none' }}
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) onCapture(URL.createObjectURL(file));
-            }}
-          />
-        </label>
-        <button className="fv-btn fv-btn--secondary" onClick={handleClose}>Cancel</button>
-      </div>
-    );
-  }
-
-  return (
-    <div className="fv-camera-overlay">
-      <div className="fv-camera-viewfinder">
-        <video ref={videoRef} autoPlay playsInline muted className="fv-camera-video" />
-        <canvas ref={canvasRef} style={{ display: 'none' }} />
-        {!cameraReady && (
-          <div className="fv-camera-loading">
-            <div className="fv-spinner" />
-            <p>Starting camera…</p>
-          </div>
-        )}
-        <div className="fv-camera-controls">
-          <button className="fv-camera-close-btn" onClick={handleClose} aria-label="Close camera">
-            <XCircle size={28} />
-          </button>
-          <button
-            className="fv-camera-shutter"
-            onClick={handleSnapshot}
-            disabled={!cameraReady}
-            aria-label="Capture photo"
-          >
-            <div className="fv-shutter-ring" />
-          </button>
-          <div style={{ width: 44 }} /> {/* Spacer for centering */}
-        </div>
-        <div className="fv-camera-guide">
-          <div className="fv-camera-crosshair" />
-        </div>
-      </div>
-    </div>
-  );
-}
+// CameraCapture replaced by shared SmartCamera component
+// See: src/components/camera/SmartCamera.jsx
 
 
 // =================================================================
@@ -506,9 +391,12 @@ export default function FieldVerification() {
     <div className="fv-page">
       {/* Camera overlay */}
       {showCamera && (
-        <CameraCapture
+        <SmartCamera
           onCapture={handleCameraCapture}
           onClose={() => setShowCamera(false)}
+          showGuide={true}
+          voiceEnabled={voiceEnabled}
+          lang={assistantLang}
         />
       )}
 

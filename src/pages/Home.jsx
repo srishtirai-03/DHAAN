@@ -336,9 +336,83 @@ export default function Home() {
   const { lang, setLanguage } = useLanguage();
   const [selectedCrop, setSelectedCrop] = useState('Paddy');
   const [selectedZoneId, setSelectedZoneId] = useState('north');
+  const mapRef = useRef(null);
+  const mapInstanceRef = useRef(null);
 
   const currentCrop = cropCatalog[selectedCrop] || cropCatalog.Paddy;
   const currentZone = agroZones.find(z => z.id === selectedZoneId) || agroZones[0];
+
+  // ── Leaflet Map ──────────────────────────────────────────
+  useEffect(() => {
+    if (!mapRef.current || !window.L || mapInstanceRef.current) return;
+
+    const L = window.L;
+    const map = L.map(mapRef.current, {
+      center: [23.5, 80],
+      zoom: 5,
+      scrollWheelZoom: false,
+      attributionControl: false,
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap',
+      maxZoom: 18,
+    }).addTo(map);
+
+    // Add attribution in bottom-right
+    L.control.attribution({ position: 'bottomright' }).addTo(map);
+
+    const farmerMarkers = [
+      { lat: 25.3176, lng: 82.9739, name: 'Ramesh Kumar', crop: 'Wheat', area: '4.8 acres', status: 'active' },
+      { lat: 25.6093, lng: 85.1376, name: 'Sunita Devi', crop: 'Rice', area: '3.0 acres', status: 'pending' },
+      { lat: 26.8467, lng: 80.9462, name: 'Arjun Singh', crop: 'Sugarcane', area: '7.5 acres', status: 'active' },
+      { lat: 26.9124, lng: 75.7873, name: 'Vikram Patel', crop: 'Soybean', area: '5.2 acres', status: 'active' },
+      { lat: 23.2599, lng: 77.4126, name: 'Meena Kumari', crop: 'Cotton', area: '4.0 acres', status: 'claim' },
+      { lat: 21.1702, lng: 72.8311, name: 'Anil Sharma', crop: 'Cotton', area: '6.3 acres', status: 'active' },
+      { lat: 20.5937, lng: 78.9629, name: 'Priya Verma', crop: 'Wheat', area: '3.8 acres', status: 'active' },
+      { lat: 28.7041, lng: 77.1025, name: 'Raj Kumar', crop: 'Paddy', area: '5.5 acres', status: 'active' },
+      { lat: 30.7333, lng: 76.7794, name: 'Harpal Singh', crop: 'Wheat', area: '8.0 acres', status: 'active' },
+      { lat: 22.5726, lng: 88.3639, name: 'Debashis Roy', crop: 'Paddy', area: '2.5 acres', status: 'pending' },
+      { lat: 12.9716, lng: 77.5946, name: 'Lakshmi Nair', crop: 'Millets', area: '3.2 acres', status: 'active' },
+      { lat: 17.3850, lng: 78.4867, name: 'Venkat Rao', crop: 'Chillies', area: '4.5 acres', status: 'claim' },
+    ];
+
+    const statusColors = { active: '#2E5C32', pending: '#c49a3f', claim: '#B3453A' };
+
+    farmerMarkers.forEach(fm => {
+      const color = statusColors[fm.status] || '#2E5C32';
+      L.circleMarker([fm.lat, fm.lng], {
+        radius: 7,
+        fillColor: color,
+        color: '#fff',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.85,
+      })
+        .addTo(map)
+        .bindPopup(`
+          <div style="font-family:Manrope,sans-serif;min-width:180px">
+            <strong style="font-size:0.9rem;color:#18381c">${fm.name}</strong><br/>
+            <span style="font-size:0.78rem;color:#555">🌾 ${fm.crop} · ${fm.area}</span><br/>
+            <span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:12px;font-size:0.68rem;font-weight:600;background:${color}15;color:${color}">
+              ${fm.status === 'active' ? '● Active' : fm.status === 'pending' ? '◐ Pending' : '▲ Claim'}
+            </span>
+          </div>
+        `);
+    });
+
+    mapInstanceRef.current = map;
+
+    // Resize handler
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(mapRef.current);
+
+    return () => {
+      observer.disconnect();
+      map.remove();
+      mapInstanceRef.current = null;
+    };
+  }, []);
 
   return (
     <div className="landing-page">
@@ -715,6 +789,27 @@ export default function Home() {
                 <span>View {currentCrop.name} Insurance Schemes</span>
                 <Icon name="arrowRight" size={14} />
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════════════════
+           COVERAGE MAP SECTION
+           ═══════════════════════════════════════════════════ */}
+        <section className="landing-section landing-section--map" id="coverage">
+          <div className="landing-container">
+            <div className="landing-section-header">
+              <span className="landing-section-tag"><Icon name="compass" size={14} /> Coverage Map</span>
+              <h2>Protecting Farms Across India</h2>
+              <p className="landing-section-sub">Real-time coverage tracking across 25+ districts. Each marker represents active farmers with DHAAN-powered crop insurance.</p>
+            </div>
+            <div className="landing-map-card">
+              <div id="dhaan-coverage-map" ref={mapRef} className="landing-map-container" />
+              <div className="landing-map-legend">
+                <div className="landing-map-legend__item"><span className="landing-map-dot landing-map-dot--active" />Active Farmers</div>
+                <div className="landing-map-legend__item"><span className="landing-map-dot landing-map-dot--pending" />Pending Verification</div>
+                <div className="landing-map-legend__item"><span className="landing-map-dot landing-map-dot--claim" />Active Claims</div>
+              </div>
             </div>
           </div>
         </section>

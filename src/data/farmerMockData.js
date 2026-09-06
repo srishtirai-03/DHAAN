@@ -99,21 +99,21 @@ export const farmerInsurance = {
 // ── Crop Timeline (Photo Entries) ───────────────────────────
 export const farmerTimeline = {
   'FMR-001': [
-    { id: 'T001', date: '2025-11-20', stage: 'sowing', notes: 'Wheat seeds sowed in all 4.8 acres.', aiChecked: true, agentVerified: true },
-    { id: 'T002', date: '2025-12-05', stage: 'germination', notes: 'Good germination across the field. Moisture levels adequate.', aiChecked: true, agentVerified: true },
-    { id: 'T003', date: '2025-12-25', stage: 'vegetative', notes: 'Healthy vegetative growth. No pest issues observed.', aiChecked: true, agentVerified: false },
-    { id: 'T004', date: '2026-01-20', stage: 'vegetative', notes: 'Strong tillering phase. Applied urea fertilizer.', aiChecked: true, agentVerified: true },
-    { id: 'T005', date: '2026-02-15', stage: 'flowering', notes: 'Wheat flowering stage reached. Heads emerging.', aiChecked: true, agentVerified: false },
-    { id: 'T006', date: '2026-03-10', stage: 'grainFill', notes: 'Grain filling in progress. Good kernel development.', aiChecked: false, agentVerified: false },
+    { id: 'T001', date: '2025-11-20', stage: 'sowing', image: '/crops/wheat.jpg', gps: { lat: 25.3176, lng: 82.9739 }, notes: 'Wheat seeds sowed in all 4.8 acres.', aiChecked: true, agentVerified: true },
+    { id: 'T002', date: '2025-12-05', stage: 'germination', image: '/crops/wheat.jpg', gps: { lat: 25.3177, lng: 82.9740 }, notes: 'Good germination across the field. Moisture levels adequate.', aiChecked: true, agentVerified: true },
+    { id: 'T003', date: '2025-12-25', stage: 'vegetative', image: '/crops/wheat.jpg', gps: { lat: 25.3175, lng: 82.9738 }, notes: 'Healthy vegetative growth. No pest issues observed.', aiChecked: true, agentVerified: false },
+    { id: 'T004', date: '2026-01-20', stage: 'vegetative', image: '/crops/wheat.jpg', gps: { lat: 25.3178, lng: 82.9741 }, notes: 'Strong tillering phase. Applied urea fertilizer.', aiChecked: true, agentVerified: true },
+    { id: 'T005', date: '2026-02-15', stage: 'flowering', image: '/crops/wheat.jpg', gps: { lat: 25.3176, lng: 82.9739 }, notes: 'Wheat flowering stage reached. Heads emerging.', aiChecked: true, agentVerified: false },
+    { id: 'T006', date: '2026-03-10', stage: 'grainFill', image: '/crops/wheat.jpg', gps: { lat: 25.3174, lng: 82.9737 }, notes: 'Grain filling in progress. Good kernel development.', aiChecked: false, agentVerified: false },
   ],
   'FMR-002': [
-    { id: 'T101', date: '2025-07-01', stage: 'sowing', notes: 'Maize sowing completed on rented land.', aiChecked: true, agentVerified: true },
-    { id: 'T102', date: '2025-07-20', stage: 'germination', notes: 'Uneven germination in patches. Re-sowed some areas.', aiChecked: true, agentVerified: true },
-    { id: 'T103', date: '2025-08-15', stage: 'vegetative', notes: 'Vegetative growth moderate. Applied pesticide for stem borer.', aiChecked: true, agentVerified: false },
+    { id: 'T101', date: '2025-07-01', stage: 'sowing', image: '/crops/rice.jpg', gps: { lat: 25.6093, lng: 85.1376 }, notes: 'Maize sowing completed on rented land.', aiChecked: true, agentVerified: true },
+    { id: 'T102', date: '2025-07-20', stage: 'germination', image: '/crops/rice.jpg', gps: { lat: 25.6094, lng: 85.1377 }, notes: 'Uneven germination in patches. Re-sowed some areas.', aiChecked: true, agentVerified: true },
+    { id: 'T103', date: '2025-08-15', stage: 'vegetative', image: '/crops/rice.jpg', gps: { lat: 25.6092, lng: 85.1375 }, notes: 'Vegetative growth moderate. Applied pesticide for stem borer.', aiChecked: true, agentVerified: false },
   ],
   'FMR-003': [
-    { id: 'T201', date: '2025-02-01', stage: 'sowing', notes: 'Sugarcane sets planted across 7.5 acres.', aiChecked: true, agentVerified: true },
-    { id: 'T202', date: '2025-03-15', stage: 'germination', notes: 'Cane sprouting well. Irrigated regularly.', aiChecked: true, agentVerified: false },
+    { id: 'T201', date: '2025-02-01', stage: 'sowing', image: '/crops/sugarcane.jpg', gps: { lat: 26.8467, lng: 80.9462 }, notes: 'Sugarcane sets planted across 7.5 acres.', aiChecked: true, agentVerified: true },
+    { id: 'T202', date: '2025-03-15', stage: 'germination', image: '/crops/sugarcane.jpg', gps: { lat: 26.8468, lng: 80.9463 }, notes: 'Cane sprouting well. Irrigated regularly.', aiChecked: true, agentVerified: false },
   ],
 };
 

@@ -40,6 +40,8 @@ const en = {
     insurance: 'My Insurance',
     timeline: 'Crop Timeline',
     crops: 'My Crops',
+    community: 'Community',
+    archive: 'Crop Archive',
     profile: 'My Profile',
   },
 

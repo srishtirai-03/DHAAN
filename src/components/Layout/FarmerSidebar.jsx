@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   Sprout, LayoutDashboard, Shield, Camera,
-  Wheat, User, LogOut, ChevronLeft
+  Wheat, User, LogOut, ChevronLeft, Users, CalendarDays
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -12,6 +12,8 @@ const navItems = [
   { path: '/farmer/insurance', labelKey: 'insurance', icon: Shield },
   { path: '/farmer/timeline', labelKey: 'timeline', icon: Camera },
   { path: '/farmer/crops', labelKey: 'crops', icon: Wheat },
+  { path: '/farmer/community', labelKey: 'community', icon: Users },
+  { path: '/farmer/archive', labelKey: 'archive', icon: CalendarDays },
   { path: '/farmer/profile', labelKey: 'profile', icon: User },
 ];
 

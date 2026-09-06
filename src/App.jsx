@@ -37,6 +37,8 @@ import MyInsurance from "./pages/farmer/MyInsurance";
 import CropTimeline from "./pages/farmer/CropTimeline";
 import MyCrops from "./pages/farmer/MyCrops";
 import FarmerProfile from "./pages/farmer/FarmerProfile";
+import Community from "./pages/farmer/Community";
+import CropArchive from "./pages/farmer/CropArchive";
 
 export default function App() {
   return (
@@ -102,6 +104,8 @@ export default function App() {
                 <Route path="insurance" element={<MyInsurance />} />
                 <Route path="timeline" element={<CropTimeline />} />
                 <Route path="crops" element={<MyCrops />} />
+                <Route path="community" element={<Community />} />
+                <Route path="archive" element={<CropArchive />} />
                 <Route path="profile" element={<FarmerProfile />} />
                 <Route index element={<Navigate to="/farmer/dashboard" replace />} />
               </Route>

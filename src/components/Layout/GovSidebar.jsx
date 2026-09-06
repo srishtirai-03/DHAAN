@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, FileSearch, MessageSquareWarning, Wheat,
@@ -8,10 +9,10 @@ import { useLanguage } from '../../i18n/LanguageContext';
 
 const navItems = [
   { key: 'dashboard', path: '/govt/dashboard', icon: LayoutDashboard },
-  { key: 'policy',    path: '/govt/policy',    icon: FileSearch },
+  { key: 'policy', path: '/govt/policy', icon: FileSearch },
   { key: 'grievances', path: '/govt/grievances', icon: MessageSquareWarning },
   { key: 'cropIntel', path: '/govt/crop-intel', icon: Wheat },
-  { key: 'budget',    path: '/govt/budget',     icon: IndianRupee },
+  { key: 'budget', path: '/govt/budget', icon: IndianRupee },
 ];
 
 export default function GovSidebar({ collapsed, onToggle }) {

@@ -1,5 +1,5 @@
 import { createContext, useContext, useReducer, useCallback } from "react";
-import { useAuth } from "./AuthContext";
+import { AuthContext } from "./AuthContext";
 import {
   farmers,
   insuranceApplications,
@@ -91,7 +91,7 @@ function appReducer(state, action) {
 
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState);
-  const auth = useAuth();
+  const auth = useContext(AuthContext) || { isAuthenticated: false, user: null, login: () => {}, logout: () => {} };
 
   const assignAgent = useCallback((ticketId, agentId) => {
     dispatch({ type: "ASSIGN_AGENT", payload: { ticketId, agentId } });

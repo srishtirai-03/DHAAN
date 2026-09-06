@@ -1,5 +1,5 @@
 import {
-  Wheat, CloudRain, Bug, ShoppingCart, Sun, AlertTriangle
+  Wheat, CloudRain, Bug, ShoppingCart, Sun, Droplets, AlertTriangle
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { cropHealthByDistrict, weatherAlerts, procurementData } from '../../data/govMockData';

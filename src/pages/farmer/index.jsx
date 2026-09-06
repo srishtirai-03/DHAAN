@@ -12,7 +12,7 @@ const roleInfo = {
 };
 
 export default function FarmerPortalStub() {
-  const { user, role } = useAuth();
+  const { user, role, logout } = useAuth();
   const info = roleInfo[role] || roleInfo.owner;
   const Icon = info.icon;
 

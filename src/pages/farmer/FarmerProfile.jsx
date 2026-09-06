@@ -1,4 +1,4 @@
-import { User, MapPin, CreditCard, ShieldCheck, Info } from 'lucide-react';
+import { User, MapPin, Building2, CreditCard, ShieldCheck, Info } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { getFarmerIdForUser, farmerProfiles } from '../../data/farmerMockData';

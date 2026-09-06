@@ -29,41 +29,16 @@
   --color-text-muted: #737971;
   --color-text-inverse: #FFFFFF;
 
-  /* ── Surface Colors (Material 3) ─────────────────────────── */
+  /* ── Surface Colors ───────────────────────────────────────── */
   --color-card: #FFFFFF;
   --color-border: #DDE4D8;
   --color-border-light: #ECF0E8;
   --color-divider: #E1E3DF;
-  --surface: #F8FAF6;
-  --surface-dim: #D8DBD7;
-  --surface-bright: #F8FAF6;
-  --surface-container-lowest: #FFFFFF;
-  --surface-container-low: #F2F4F0;
-  --surface-container: #ECEEEB;
-  --surface-container-high: #E7E9E5;
-  --surface-container-highest: #E1E3DF;
-  --on-surface: #191C1A;
-  --on-surface-variant: #434842;
-  --outline: #737971;
-  --outline-variant: #C3C8BF;
+  --color-surface-dim: #D8DBD7;
+  --color-surface-container: #ECEEEB;
+  --color-surface-container-high: #E7E9E5;
 
-  /* ── M3 Core Roles ────────────────────────────────────────── */
-  --primary: #021806;
-  --on-primary: #FFFFFF;
-  --primary-container: #152D19;
-  --on-primary-container: #7B967B;
-  --primary-fixed: #CDEACC;
-  --primary-fixed-dim: #B1CEB0;
-  --secondary: #3A693D;
-  --on-secondary: #FFFFFF;
-  --secondary-container: #BBF0B9;
-  --on-secondary-container: #406F43;
-  --tertiary: #061700;
-  --on-tertiary: #FFFFFF;
-  --tertiary-container: #102E00;
-  --on-tertiary-container: #6E9B50;
-  --tertiary-fixed: #BFF19C;
-  --tertiary-fixed-dim: #A4D482;
+  /* ── Semantic Colors ──────────────────────────────────────── */
   --color-success: #2E5C32;
   --color-success-light: rgba(46, 92, 50, 0.10);
   --color-warning: #8D6708;

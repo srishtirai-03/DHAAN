@@ -7,7 +7,6 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 // Pages
 import Home from "./pages/Home";
 import LoginPage from "./pages/Login";
-import RoleSelect from "./pages/RoleSelect";
 import NotFound from "./pages/NotFound";
 
 // Admin layout & pages (Insurance Company)
@@ -24,7 +23,7 @@ import FieldVerification from "./pages/Verification/FieldVerification";
 import VerificationResult from "./pages/Verification/VerificationResult";
 
 // Government layout & pages
-import GovLayout from "./components/layout/GovLayout";
+import GovLayout from "./components/Layout/GovLayout";
 import GovDashboard from "./pages/government/GovDashboard";
 import PolicyOversight from "./pages/government/PolicyOversight";
 import GrievancePortal from "./pages/government/GrievancePortal";
@@ -32,7 +31,7 @@ import CropIntelligence from "./pages/government/CropIntelligence";
 import BudgetTracking from "./pages/government/BudgetTracking";
 
 // Farmer layout & pages (User Portal)
-import FarmerLayout from "./components/layout/FarmerLayout";
+import FarmerLayout from "./components/Layout/FarmerLayout";
 import FarmerDashboard from "./pages/farmer/FarmerDashboard";
 import MyInsurance from "./pages/farmer/MyInsurance";
 import CropTimeline from "./pages/farmer/CropTimeline";
@@ -49,7 +48,6 @@ export default function App() {
               {/* ── Public routes ────────────────────────────── */}
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<LoginPage />} />
-              <Route path="/roles" element={<RoleSelect />} />
 
               {/* ── Protected: Insurance Admin portal ──────── */}
               <Route

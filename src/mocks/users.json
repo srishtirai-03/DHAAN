@@ -6,8 +6,6 @@
     "name": "Ramesh Kumar",
     "role": "owner",
     "portal": "user",
-    "pmfbyId": "PMFBY-2025-KR-948210",
-    "pin": "849201",
     "email": "ramesh@dhaan.in",
     "village": "Chandpur",
     "district": "Varanasi"
@@ -19,8 +17,6 @@
     "name": "Sunita Devi",
     "role": "renter",
     "portal": "user",
-    "pmfbyId": "PMFBY-2025-TN-612401",
-    "pin": "849201",
     "email": "sunita@dhaan.in",
     "village": "Ramgarh",
     "district": "Patna"
@@ -32,8 +28,6 @@
     "name": "Arjun Singh",
     "role": "worker",
     "portal": "user",
-    "pmfbyId": "CSC-VLE-84920",
-    "pin": "849201",
     "email": "arjun@dhaan.in",
     "village": "Mohanpur",
     "district": "Lucknow"
@@ -45,9 +39,8 @@
     "name": "Priya Mehta",
     "role": "insurance",
     "portal": "admin",
-    "officerCode": "INS-AIC-ND-4029",
     "email": "priya@pmfby.gov.in",
-    "department": "PMFBY Insurance Division - AIC"
+    "department": "PMFBY Insurance Division"
   },
   {
     "id": 5,
@@ -56,9 +49,8 @@
     "name": "Rajesh Sharma",
     "role": "government",
     "portal": "admin",
-    "officerCode": "DAO-PB-4102",
     "email": "rajesh@agriculture.gov.in",
-    "department": "State Agriculture Directorate"
+    "department": "Ministry of Agriculture"
   },
   {
     "id": 6,
@@ -67,7 +59,6 @@
     "name": "Admin User",
     "role": "insurance",
     "portal": "admin",
-    "officerCode": "INS-CO-84920",
     "email": "admin@dhaan.gov.in",
     "department": "Agriculture Ministry"
   }

@@ -1,6 +1,6 @@
 import {
   Users, Shield, FileCheck, IndianRupee, AlertTriangle,
-  TrendingUp, MapPin, Eye
+  TrendingUp, MapPin, Eye, ChevronRight
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { govStats, districtData, fraudAlerts } from '../../data/govMockData';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  MessageSquareWarning, CheckCircle2, Clock,
+  MessageSquareWarning, CheckCircle2, Clock, AlertTriangle,
   ArrowUpRight, Search
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';

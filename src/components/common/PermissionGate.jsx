@@ -31,8 +31,7 @@ export default function PermissionGate({ children, action, ownerName = 'the owne
           <Lock size={24} />
         </div>
         <p className="permission-gate__text">
-          {action ? `Permission needed to ${action}` : t.permissions.permissionNeeded}
-          {ownerName ? ` from ${ownerName}` : ''}
+          {t.permissions.permissionNeeded}
         </p>
         {requested ? (
           <span style={{

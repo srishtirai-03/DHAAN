@@ -15,7 +15,7 @@ import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
 
 export default function FarmerDashboard() {
-  const { user } = useAuth();
+  const { user, role } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
 

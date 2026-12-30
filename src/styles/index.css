@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-botanical: #4F7F2B;
+  --color-botanical-dark: #3E6621;
+  --color-forest: #24451F;
+  --color-forest-deep: #1A3416;
+  --color-leaf: #8DBB55;
+  --color-sage: #A9B77B;
+  --color-sage-light: #E9EFDA;
+  --color-sage-border: #C8D3A8;
+  --color-butter: #F5E9B5;
+  --color-cream: #FFF8E5;
+  --color-peach: #DDA58E;
+  --color-peach-light: #F8E9E2;
+  --color-rose: #B87578;
+  --color-rose-light: #F4E4E5;
+  --color-rose-dark: #7D4447;
+  --color-muted: #4D6648;
+  --color-surface: #FFFFFF;
+
+  /* Semantic aliases */
+  --color-primary: #4F7F2B;
+  --color-primary-dark: #24451F;
+  --color-primary-light: #E9EFDA;
+  --color-background: #EEF4E1;
+  --color-text: #24451F;
+  --color-border: #C8D3A8;
+
+  --font-sans: "Poppins", "Inter", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --portal-scale: 1;
+  --dhaan-botanical: #4F7F2B;
+  --dhaan-botanical-dark: #3E6621;
+  --dhaan-forest: #24451F;
+  --dhaan-leaf: #8DBB55;
+  --dhaan-sage: #A9B77B;
+  --dhaan-butter: #F5E9B5;
+  --dhaan-cream: #FFF8E5;
+  --dhaan-peach: #DDA58E;
+  --dhaan-rose: #B87578;
+  --dhaan-white: #FFFFFF;
+  --dhaan-base: #EEF4E1;
+  --dhaan-surface-green: #DCE8C3;
+  color-scheme: light;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: calc(16px * var(--portal-scale));
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--dhaan-base);
+  color: var(--dhaan-forest);
+  overflow-x: hidden;
+}
+
+/* Accessibility high-contrast mode */
+html.high-contrast {
+  filter: contrast(1.16);
+}
+
+html.high-contrast body {
+  background-color: #FFFFFF;
+  color: #1A3416;
+}
+
+html.high-contrast .bg-white,
+html.high-contrast .bg-\[\#FFF8E5\],
+html.high-contrast .bg-\[\#F5E9B5\] {
+  border-color: #24451F !important;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #4F7F2B;
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #4F7F2B;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: 0.375rem;
+}
+
+/* Container utility */
+.portal-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .portal-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Subtle botanical dot texture */
+.agri-grid-pattern {
+  background-image: radial-gradient(rgba(79, 127, 43, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Custom scrollbar */
+.portal-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.portal-scroll::-webkit-scrollbar-track {
+  background: #FFF8E5;
+  border-radius: 999px;
+}
+.portal-scroll::-webkit-scrollbar-thumb {
+  background: #A9B77B;
+  border-radius: 999px;
+}
+.portal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4F7F2B;
+}
+
+/* Subtle botanical accent bar */
+.india-accent-bar {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #4F7F2B 0%,
+    #4F7F2B 35%,
+    #8DBB55 35%,
+    #8DBB55 60%,
+    #F5E9B5 60%,
+    #F5E9B5 80%,
+    #DDA58E 80%,
+    #DDA58E 100%
+  );
+}
+
+/* Print styles */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

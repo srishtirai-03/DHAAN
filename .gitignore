@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+dist-ssr/
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local runtime database (auto-seeded by server/db.mjs)
+server/data/dhaan-db.json
+
+# Loose local reference files & screenshots
+Copy of VITAU26-403.pptx.pdf
+PMFBY_Frontend_Development_Guide.pdf
+Screenshot *.png
+
+# Logs & OS / editor metadata
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

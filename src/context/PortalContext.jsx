@@ -35,6 +35,31 @@ export function PortalProvider({ children }) {
 
   const [searchOpen, setSearchOpen] = useState(false);
 
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const raw = localStorage.getItem('dhaan_favorites_v1');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleFavorite = useCallback((id) => {
+    if (!id) return;
+    setFavorites((prev) => {
+      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      try {
+        localStorage.setItem('dhaan_favorites_v1', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
+
+  const isFavorite = useCallback((id) => favorites.includes(id), [favorites]);
+
   useEffect(() => {
     document.documentElement.lang = language === 'hi' ? 'hi' : 'en';
     try {
@@ -98,6 +123,9 @@ export function PortalProvider({ children }) {
         setHighContrast,
         searchOpen,
         setSearchOpen,
+        favorites,
+        toggleFavorite,
+        isFavorite,
         t,
       }}
     >

@@ -94,7 +94,7 @@ export const INDIA_STATES_INFO = [
 ];
 
 export const STATE_STATUS_COLORS = {
-  Participating: { fill: '#4F7F2B', stroke: '#24451F', label: 'Participating (Active)' },
-  Rejoined: { fill: '#8DBB55', stroke: '#24451F', label: 'Rejoined (2026–27)' },
-  'Non-Participating': { fill: '#A9B77B', stroke: '#4D6648', label: 'Not Participating / Verify' },
+  Participating: { fill: '#204B37', stroke: '#204B37', label: 'Participating (Active)' },
+  Rejoined: { fill: '#6F9272', stroke: '#204B37', label: 'Rejoined (2026–27)' },
+  'Non-Participating': { fill: '#C9D8C7', stroke: '#5A6B5E', label: 'Not Participating / Verify' },
 };

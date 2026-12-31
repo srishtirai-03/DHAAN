@@ -6,6 +6,8 @@ import {
   LiveDataUnavailablePanel,
 } from '../components/DashboardWidgets';
 import IndiaCoverageMap from '../components/IndiaCoverageMap';
+import { GlideTabs } from '../components/MotionPrimitives';
+import { VoiceSpeakButton } from '../components/VisualAssist';
 import {
   VERIFIED_ANNUAL_ENROLMENT,
   INDIA_STATES_INFO,
@@ -31,65 +33,71 @@ export default function DashboardPage() {
     <div>
       <Breadcrumbs items={[{ label: 'Dashboard' }]} />
 
-      <section className="border-b border-[#A9B77B] bg-[#E9EFDA] text-[#24451F] py-10">
+      <section className="border-b border-[#204B37]/15 bg-[#FFFFFF] text-[#204B37] py-12 sm:py-16">
         <div className="portal-container flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#4F7F2B]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#204B37]">
               Official Verified Metrics & Interactive Map
             </p>
-            <h1 className="mt-1 text-3xl sm:text-4xl font-bold">
+            <h1 className="mt-2 font-serif-editorial text-4xl sm:text-5xl font-normal leading-[1.08] tracking-tight">
               Agricultural Insurance Dashboard
             </h1>
-            <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#3D5938]">
+            <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#204B37]/70">
               Verified cumulative national figures from the Press Information Bureau (PIB),
               interactive OpenStreetMap participation map of India, and direct links to official
               live dashboards and downloadable reports.
             </p>
           </div>
-          <a
-            href={OFFICIAL_LINKS.dashboard}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#8DBB55] px-4 py-2.5 text-sm font-bold text-[#24451F] hover:bg-[#7AA845] shrink-0"
-          >
-            <span>Open Live Official Dashboard</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <VoiceSpeakButton
+              textEn="Agricultural Insurance Dashboard. View verified national figures from PIB and explore the interactive OpenStreetMap state participation map of India."
+              textHi="कृषि बीमा डैशबोर्ड। पीआईबी द्वारा सत्यापित राष्ट्रीय आंकड़े देखें और भारत के राज्य सहभागिता मानचित्र की जानकारी प्राप्त करें।"
+            />
+            <a
+              href={OFFICIAL_LINKS.dashboard}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm bg-[#204B37] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#183829] shrink-0"
+            >
+              <span>Open Live Official Dashboard</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </section>
 
       <div className="portal-container py-10 space-y-6">
         {/* Scheme & Analytical Filters */}
-        <section className="rounded-xl border border-[#C8D3A8] bg-white p-5 space-y-3">
+        <section className="rounded-sm border border-[#C9D8C7] bg-white p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#24451F] flex items-center gap-2">
-              <Filter className="w-4 h-4 text-[#4F7F2B]" />
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#204B37] flex items-center gap-2">
+              <Filter className="w-4 h-4 text-[#204B37]" />
               Dashboard Filters (PMFBY & RWBCIS)
             </h2>
-            <span className="text-xs text-[#4D6648]">Scheme view: <strong>{schemeFilter}</strong></span>
+            <span className="text-xs text-[#204B37]/70">Scheme view: <strong>{schemeFilter}</strong></span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#4D6648] mb-1">Scheme</label>
-              <select value={schemeFilter} onChange={(e) => setSchemeFilter(e.target.value)} className="w-full rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] px-3 py-2 text-sm">
+              <label className="block text-xs font-semibold text-[#204B37]/70 mb-1">Scheme</label>
+              <select value={schemeFilter} onChange={(e) => setSchemeFilter(e.target.value)} className="w-full rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-3 py-2 text-sm">
                 <option value="Both">All (PMFBY + RWBCIS)</option>
                 <option value="PMFBY">PMFBY (Yield-Based)</option>
                 <option value="RWBCIS">RWBCIS (Weather-Based)</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#4D6648] mb-1">Season</label>
-              <select value={seasonFilter} onChange={(e) => setSeasonFilter(e.target.value)} className="w-full rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] px-3 py-2 text-sm">
+              <label className="block text-xs font-semibold text-[#204B37]/70 mb-1">Season</label>
+              <select value={seasonFilter} onChange={(e) => setSeasonFilter(e.target.value)} className="w-full rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-3 py-2 text-sm">
                 <option>All Seasons</option><option>Kharif</option><option>Rabi</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#4D6648] mb-1">Crop</label>
-              <input value={cropFilter === 'All Crops' ? '' : cropFilter} onChange={(e) => setCropFilter(e.target.value || 'All Crops')} placeholder="All Crops" className="w-full rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] px-3 py-2 text-sm" />
+              <label className="block text-xs font-semibold text-[#204B37]/70 mb-1">Crop</label>
+              <input value={cropFilter === 'All Crops' ? '' : cropFilter} onChange={(e) => setCropFilter(e.target.value || 'All Crops')} placeholder="All Crops" className="w-full rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-3 py-2 text-sm" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#4D6648] mb-1">Year</label>
-              <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className="w-full rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] px-3 py-2 text-sm">
+              <label className="block text-xs font-semibold text-[#204B37]/70 mb-1">Year</label>
+              <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className="w-full rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-3 py-2 text-sm">
                 <option>2026-27</option><option>2025-26</option><option>2024-25</option>
               </select>
             </div>
@@ -117,59 +125,55 @@ export default function DashboardPage() {
         )}
 
         {/* Verified Annual Enrolment Highlight */}
-        <section className="rounded-xl border border-[#C8D3A8] bg-[#F5E9B5] p-5 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+        <section className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-5 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
           <div className="md:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-[#4F7F2B]">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#204B37]">
               Published Annual Highlight • FY {VERIFIED_ANNUAL_ENROLMENT.period}
             </p>
-            <h2 className="mt-1 text-xl font-bold text-[#24451F]">
+            <h2 className="mt-1 font-serif-editorial text-2xl font-normal text-[#204B37]">
               {VERIFIED_ANNUAL_ENROLMENT.farmersEnrolled} Farmers Enrolled ({VERIFIED_ANNUAL_ENROLMENT.growthPercent})
             </h2>
-            <p className="mt-1 text-xs text-[#24451F]">
+            <p className="mt-1 text-xs text-[#204B37]">
               Increased from {VERIFIED_ANNUAL_ENROLMENT.previousFarmers} in{' '}
               {VERIFIED_ANNUAL_ENROLMENT.previousPeriod}. Source: {VERIFIED_ANNUAL_ENROLMENT.source}.
             </p>
           </div>
-          <div className="rounded-lg border border-[#C8D3A8] bg-white p-3.5 text-center">
-            <p className="text-[11px] font-semibold uppercase text-[#4D6648]">Area Insured (2024–25)</p>
-            <p className="mt-1 text-lg font-bold text-[#24451F]">{VERIFIED_ANNUAL_ENROLMENT.approxAreaInsured}</p>
+          <div className="rounded-sm border border-[#C9D8C7] bg-white p-3.5 text-center">
+            <p className="text-[11px] font-semibold uppercase text-[#204B37]/70">Area Insured (2024–25)</p>
+            <p className="mt-1 text-lg font-bold text-[#204B37]">{VERIFIED_ANNUAL_ENROLMENT.approxAreaInsured}</p>
           </div>
-          <div className="rounded-lg border border-[#C8D3A8] bg-white p-3.5 text-center">
-            <p className="text-[11px] font-semibold uppercase text-[#4D6648]">Map Status Breakdown</p>
-            <p className="mt-1 text-xs font-semibold text-[#24451F]">
+          <div className="rounded-sm border border-[#C9D8C7] bg-white p-3.5 text-center">
+            <p className="text-[11px] font-semibold uppercase text-[#204B37]/70">Map Status Breakdown</p>
+            <p className="mt-1 text-xs font-semibold text-[#204B37]">
               {counts.participating} Active • {counts.rejoined} Rejoined • {counts.nonParticipating} Other
             </p>
           </div>
         </section>
 
         {/* Interactive Leaflet Map Section */}
-        <section id="state-coverage" className="scroll-mt-32 rounded-xl border border-[#C8D3A8] bg-white p-5 space-y-4">
+        <section id="state-coverage" className="scroll-mt-32 rounded-sm border border-[#C9D8C7] bg-white p-5 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-[#24451F]">
+              <h2 className="text-lg font-bold text-[#204B37]">
                 Interactive India State & UT Participation Map
               </h2>
-              <p className="text-xs text-[#4D6648]">
+              <p className="text-xs text-[#204B37]/70">
                 Powered by Leaflet & OpenStreetMap with 36 modern Indian State/UT boundaries. Zoom,
                 pan, or click any state to view implementation notes.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Filter className="w-4 h-4 text-[#4F7F2B]" aria-hidden="true" />
-              {['All', 'Participating', 'Rejoined', 'Non-Participating'].map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => setStatusFilter(st)}
-                  className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-                    statusFilter === st
-                      ? 'border-[#4F7F2B] bg-[#8DBB55] text-[#24451F] font-bold'
-                      : 'border-[#C8D3A8] bg-[#FFF8E5] text-[#24451F] hover:bg-[#F5E9B5]'
-                  }`}
-                >
-                  {st === 'All' ? 'All States' : STATE_STATUS_COLORS[st]?.label.split(' ')[0]}
-                </button>
-              ))}
+              <Filter className="w-4 h-4 text-[#204B37]" aria-hidden="true" />
+              <GlideTabs
+                ariaLabel="Filter map state participation status"
+                variant="pills"
+                value={statusFilter}
+                onChange={setStatusFilter}
+                items={['All', 'Participating', 'Rejoined', 'Non-Participating'].map((st) => ({
+                  id: st,
+                  label: st === 'All' ? 'All States' : STATE_STATUS_COLORS[st]?.label.split(' ')[0],
+                }))}
+              />
             </div>
           </div>
 
@@ -180,7 +184,7 @@ export default function DashboardPage() {
             onSelectState={setSelectedState}
           />
           {schemeFilter === 'RWBCIS' && (
-            <p className="text-xs text-[#4F7F2B] bg-[#F5E9B5] border border-[#8DBB55]/50 rounded-lg px-3.5 py-2">
+            <p className="text-xs text-[#204B37] bg-[#FFFFFF] border border-[#C9D8C7] rounded-sm px-3.5 py-2">
               <strong>Map Accuracy Note:</strong> Gold states indicate PIB-highlighted WINDS /
               weather-based framework progress. District- and crop-level RWBCIS notifications are
               not assumed across an entire state—verify active term sheets on pmfby.gov.in.
@@ -205,12 +209,12 @@ export default function DashboardPage() {
         </section>
 
         {/* Official Downloadable Reports */}
-        <section id="reports" className="scroll-mt-32 rounded-xl border border-[#C8D3A8] bg-white overflow-hidden">
-          <div className="border-b border-[#C8D3A8] bg-[#F5E9B5] px-5 py-4">
-            <h2 className="text-base font-bold text-[#24451F]">
+        <section id="reports" className="scroll-mt-32 rounded-sm border border-[#C9D8C7] bg-white overflow-hidden">
+          <div className="border-b border-[#C9D8C7] bg-[#FFFFFF] px-5 py-4">
+            <h2 className="text-base font-bold text-[#204B37]">
               Official PMFBY Reports & Data Downloads
             </h2>
-            <p className="text-xs text-[#4D6648]">
+            <p className="text-xs text-[#204B37]/70">
               Verified direct links to official report pages and downloadable archives hosted on pmfby.gov.in.
             </p>
           </div>
@@ -244,15 +248,15 @@ export default function DashboardPage() {
                 href={rep.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col justify-between rounded-xl border border-[#C8D3A8] bg-[#FFF8E5] p-4 hover:border-[#4F7F2B] hover:bg-white transition-all"
+                className="flex flex-col justify-between rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-4 hover:border-[#204B37] hover:bg-white transition-all"
               >
                 <div>
-                  <span className="inline-flex rounded bg-[#F5E9B5] px-2 py-0.5 text-[11px] font-semibold text-[#24451F]">
+                  <span className="inline-flex rounded bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#204B37]">
                     {rep.type}
                   </span>
-                  <h3 className="mt-2.5 text-sm font-bold text-[#24451F]">{rep.title}</h3>
+                  <h3 className="mt-2.5 text-sm font-bold text-[#204B37]">{rep.title}</h3>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F7F2B]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#204B37]">
                   {rep.isDownload ? (
                     <>
                       <Download className="w-3.5 h-3.5" />

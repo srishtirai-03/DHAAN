@@ -20,27 +20,32 @@ import {
 import PortalLayout from '../layouts/PortalLayout';
 import FarmLocationsMap from '../components/FarmLocationsMap';
 import { useAuth } from '../context/AuthContext';
+import {
+  HoldToConfirmButton,
+  PortalSkeletonGrid,
+  SkeletonHandoff,
+} from '../components/MotionPrimitives';
 
 const BADGE_MAP = {
-  Approved: 'bg-[#F5E9B5] text-[#24451F]',
-  Verified: 'bg-[#F5E9B5] text-[#24451F]',
-  Active: 'bg-[#F5E9B5] text-[#24451F]',
-  Resolved: 'bg-[#F5E9B5] text-[#24451F]',
-  Open: 'bg-[#F5E9B5] text-[#4F7F2B]',
-  Applied: 'bg-[#F5E9B5] text-[#4F7F2B]',
-  'Under Review': 'bg-[#F5E9B5] text-[#4F7F2B]',
-  Submitted: 'bg-[#F5E9B5] text-[#4F7F2B]',
-  'Pending Verification': 'bg-[#F5E9B5] text-[#4F7F2B]',
-  'Pending Documents': 'bg-[#F4E4E5] text-[#7D4447]',
-  Rejected: 'bg-[#F4E4E5] text-[#7D4447]',
-  'Discrepancy Flagged': 'bg-[#F4E4E5] text-[#7D4447]',
-  High: 'bg-[#F4E4E5] text-[#7D4447]',
-  Medium: 'bg-[#F5E9B5] text-[#4F7F2B]',
+  Approved: 'bg-[#FFFFFF] text-[#204B37]',
+  Verified: 'bg-[#FFFFFF] text-[#204B37]',
+  Active: 'bg-[#FFFFFF] text-[#204B37]',
+  Resolved: 'bg-[#FFFFFF] text-[#204B37]',
+  Open: 'bg-[#FFFFFF] text-[#204B37]',
+  Applied: 'bg-[#FFFFFF] text-[#204B37]',
+  'Under Review': 'bg-[#FFFFFF] text-[#204B37]',
+  Submitted: 'bg-[#FFFFFF] text-[#204B37]',
+  'Pending Verification': 'bg-[#FFFFFF] text-[#204B37]',
+  'Pending Documents': 'bg-[#F3E7EA] text-[#5E2135]',
+  Rejected: 'bg-[#F3E7EA] text-[#5E2135]',
+  'Discrepancy Flagged': 'bg-[#F3E7EA] text-[#5E2135]',
+  High: 'bg-[#F3E7EA] text-[#5E2135]',
+  Medium: 'bg-[#FFFFFF] text-[#204B37]',
 };
 
 function StatusPill({ value }) {
   return (
-    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${BADGE_MAP[value] || 'bg-[#FFF8E5] text-[#4D6648]'}`}>
+    <span className={`inline-flex rounded-sm px-2.5 py-0.5 text-[11px] font-bold ${BADGE_MAP[value] || 'bg-white text-[#204B37]/70'}`}>
       {value}
     </span>
   );
@@ -178,10 +183,10 @@ export default function AdminPortalPage() {
       {feedback.text && (
         <div
           role="status"
-          className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm ${
+          className={`flex items-center gap-2 rounded-md border px-4 py-3 text-sm ${
             feedback.type === 'error'
-              ? 'border-[#8DBB55] bg-[#F5E9B5] text-[#24451F]'
-              : 'border-[#4F7F2B]/40 bg-[#F5E9B5] text-[#24451F]'
+              ? 'border-[#792E46]/40 bg-[#F3E7EA] text-[#5E2135]'
+              : 'border-[#204B37]/40 bg-[#FFFFFF] text-[#204B37]'
           }`}
         >
           {feedback.type === 'error' ? <AlertCircle className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
@@ -189,19 +194,15 @@ export default function AdminPortalPage() {
         </div>
       )}
 
-      {loading ? (
-        <div className="py-20 flex items-center justify-center gap-2 text-sm text-[#4D6648]">
-          <Loader2 className="w-5 h-5 animate-spin text-[#4F7F2B]" />
-          <span>Loading administration workspace...</span>
-        </div>
-      ) : (
+      <SkeletonHandoff loading={loading} skeleton={<PortalSkeletonGrid cards={8} />}>
+        {data && (
         <>
           {/* 1. DASHBOARD */}
           {section === 'dashboard' && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-bold text-[#24451F]">Administration Dashboard</h1>
-                <p className="text-sm text-[#4D6648]">Live operational summary synced with Farmer & Government portals.</p>
+                <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Administration Dashboard</h1>
+                <p className="text-sm text-[#204B37]/70">Live operational summary synced with Farmer & Government portals.</p>
               </div>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
@@ -214,35 +215,35 @@ export default function AdminPortalPage() {
                   { label: 'Pending Verification', value: data.stats.pendingVerification },
                   { label: 'Resolved Cases', value: data.stats.resolvedCases },
                 ].map((kpi) => (
-                  <div key={kpi.label} className="rounded-xl border border-[#C8D3A8] bg-white p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-[#4D6648]">{kpi.label}</p>
-                    <p className="mt-1.5 text-2xl font-bold text-[#24451F] tabular-nums">{kpi.value}</p>
+                  <div key={kpi.label} className="rounded-md border border-[#C9D8C7] bg-white p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wide text-[#204B37]/70">{kpi.label}</p>
+                    <p className="mt-1.5 font-serif-editorial text-3xl font-semibold text-[#204B37] tabular-nums">{kpi.value}</p>
                   </div>
                 ))}
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div className="rounded-xl border border-[#C8D3A8] bg-white p-5 space-y-3">
-                  <h2 className="text-base font-bold text-[#24451F]">Pending Verification & Alerts</h2>
+                <div className="rounded-md border border-[#C9D8C7] bg-white p-5 space-y-3">
+                  <h2 className="text-base font-bold text-[#204B37]">Pending Verification & Alerts</h2>
                   {(data.discrepancyTickets || []).filter((t) => t.status !== 'Resolved').map((t) => (
-                    <div key={t.id} className="rounded-lg border border-[#8DBB55] bg-[#F5E9B5]/50 p-3 text-xs flex justify-between gap-2">
+                    <div key={t.id} className="rounded-sm border border-[#792E46]/40 bg-[#F3E7EA] p-3 text-xs flex justify-between gap-2">
                       <div>
-                        <p className="font-bold text-[#24451F]">{t.id}: {t.type}</p>
-                        <p className="text-[#24451F]">{t.summary}</p>
+                        <p className="font-bold text-[#5E2135]">{t.id}: {t.type}</p>
+                        <p className="text-[#204B37]">{t.summary}</p>
                       </div>
-                      <button type="button" onClick={() => setSection('discrepancies')} className="text-[#24451F] font-bold underline shrink-0">
+                      <button type="button" onClick={() => setSection('discrepancies')} className="text-[#5E2135] font-bold underline shrink-0">
                         Review
                       </button>
                     </div>
                   ))}
                 </div>
 
-                <div className="rounded-xl border border-[#C8D3A8] bg-white p-5 space-y-3">
-                  <h2 className="text-base font-bold text-[#24451F]">Recent Audit Trail</h2>
-                  <ul className="divide-y divide-[#F5E9B5] text-xs">
+                <div className="rounded-md border border-[#C9D8C7] bg-white p-5 space-y-3">
+                  <h2 className="text-base font-bold text-[#204B37]">Recent Audit Trail</h2>
+                  <ul className="divide-y divide-[#C9D8C7] text-xs">
                     {(data.auditLogs || []).slice(0, 6).map((a) => (
                       <li key={a.id} className="py-2">
-                        <span className="font-bold text-[#24451F]">{a.action}</span> • {a.target} — <span className="text-[#4D6648]">{a.details}</span>
+                        <span className="font-bold text-[#204B37]">{a.action}</span> • {a.target} — <span className="text-[#204B37]/70">{a.details}</span>
                       </li>
                     ))}
                   </ul>
@@ -255,13 +256,13 @@ export default function AdminPortalPage() {
           {section === 'farmers' && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-2xl font-bold text-[#24451F]">Farmer Management</h1>
+                <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Farmer Management</h1>
                 <div className="flex flex-wrap gap-2">
                   <div className="relative">
-                    <Search className="w-4 h-4 text-[#4D6648] absolute left-2.5 top-1/2 -translate-y-1/2" />
-                    <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, district..." className="rounded-lg border border-[#C8D3A8] bg-white pl-8 pr-3 py-1.5 text-sm" />
+                    <Search className="w-4 h-4 text-[#204B37]/70 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                    <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, district..." className="rounded-sm border border-[#C9D8C7] bg-white pl-8 pr-3 py-1.5 text-sm text-[#204B37]" />
                   </div>
-                  <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="rounded-lg border border-[#C8D3A8] bg-white px-3 py-1.5 text-sm">
+                  <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="rounded-sm border border-[#C9D8C7] bg-white px-3 py-1.5 text-sm text-[#204B37]">
                     <option value="all">All Roles</option>
                     <option value="owner_farmer">Owner Farmers</option>
                     <option value="renter_farmer">Renter Farmers</option>
@@ -269,18 +270,18 @@ export default function AdminPortalPage() {
                   </select>
                 </div>
               </div>
-              <div className="rounded-xl border border-[#C8D3A8] bg-white overflow-x-auto portal-scroll">
+              <div className="rounded-md border border-[#C9D8C7] bg-white overflow-x-auto portal-scroll">
                 <table className="w-full text-left text-xs min-w-[680px]">
-                  <thead className="bg-[#F5E9B5] border-b border-[#A9B77B] text-[#24451F] uppercase">
+                  <thead className="bg-[#FFFFFF] border-b border-[#C9D8C7] text-[#204B37] uppercase">
                     <tr><th className="p-3">Name</th><th className="p-3">Role</th><th className="p-3">Location</th><th className="p-3">Email</th><th className="p-3">Status</th></tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E9EFDA]">
+                  <tbody className="divide-y divide-[#C9D8C7]">
                     {filteredFarmers.map((f) => (
-                      <tr key={f.id} className="odd:bg-white even:bg-[#FFF8E5]/60">
-                        <td className="p-3 font-bold text-[#24451F]">{f.name}</td>
-                        <td className="p-3">{f.role.replace('_', ' ')}</td>
-                        <td className="p-3">{f.village ? `${f.village}, ` : ''}{f.district}, {f.state}</td>
-                        <td className="p-3">{f.email}</td>
+                      <tr key={f.id} className="odd:bg-white even:bg-white">
+                        <td className="p-3 font-bold text-[#204B37]">{f.name}</td>
+                        <td className="p-3 text-[#204B37]">{f.role.replace('_', ' ')}</td>
+                        <td className="p-3 text-[#204B37]/70">{f.village ? `${f.village}, ` : ''}{f.district}, {f.state}</td>
+                        <td className="p-3 text-[#204B37]/70">{f.email}</td>
                         <td className="p-3"><StatusPill value={f.status} /></td>
                       </tr>
                     ))}
@@ -293,24 +294,30 @@ export default function AdminPortalPage() {
           {/* 3. FARMS & LAND RECORDS */}
           {section === 'farms' && (
             <div className="space-y-5">
-              <h1 className="text-2xl font-bold text-[#24451F]">Farm & Land Records</h1>
+              <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Farm & Land Records</h1>
               <FarmLocationsMap farms={data.farms || []} />
-              <div className="rounded-xl border border-[#C8D3A8] bg-white overflow-x-auto portal-scroll">
+              <div className="rounded-md border border-[#C9D8C7] bg-white overflow-x-auto portal-scroll">
                 <table className="w-full text-left text-xs min-w-[760px]">
-                  <thead className="bg-[#F5E9B5] border-b border-[#A9B77B] text-[#24451F] uppercase">
+                  <thead className="bg-[#FFFFFF] border-b border-[#C9D8C7] text-[#204B37] uppercase">
                     <tr><th className="p-3">Parcel ID</th><th className="p-3">Farm</th><th className="p-3">Crop / Area</th><th className="p-3">Location</th><th className="p-3">Status</th><th className="p-3">Action</th></tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E9EFDA]">
+                  <tbody className="divide-y divide-[#C9D8C7]">
                     {data.farms.map((f) => (
-                      <tr key={f.id} className="odd:bg-white even:bg-[#FFF8E5]/60">
-                        <td className="p-3 font-mono font-semibold">{f.parcelId}</td>
-                        <td className="p-3 font-bold text-[#24451F]">{f.name} ({f.ownershipType})</td>
-                        <td className="p-3">{f.crop} • {f.areaHa} Ha</td>
-                        <td className="p-3">{f.district}, {f.state}</td>
+                      <tr key={f.id} className="odd:bg-white even:bg-white">
+                        <td className="p-3 font-mono font-semibold text-[#204B37]">{f.parcelId}</td>
+                        <td className="p-3 font-bold text-[#204B37]">{f.name} ({f.ownershipType})</td>
+                        <td className="p-3 text-[#204B37]">{f.crop} • {f.areaHa} Ha</td>
+                        <td className="p-3 text-[#204B37]/70">{f.district}, {f.state}</td>
                         <td className="p-3"><StatusPill value={f.verificationStatus} /></td>
                         <td className="p-3 flex gap-1.5">
-                          <button type="button" onClick={() => verifyFarm(f.id, 'Verified')} className="rounded bg-[#4F7F2B] px-2.5 py-1 text-white font-semibold hover:bg-[#3E6621]">Verify</button>
-                          <button type="button" onClick={() => verifyFarm(f.id, 'Discrepancy Flagged')} className="rounded border border-[#7D4447] px-2.5 py-1 text-[#7D4447] font-semibold">Flag</button>
+                          <button type="button" onClick={() => verifyFarm(f.id, 'Verified')} className="rounded bg-[#204B37] px-2.5 py-1 text-white font-semibold hover:bg-[#183829]">Verify</button>
+                          <HoldToConfirmButton
+                            onConfirm={() => verifyFarm(f.id, 'Discrepancy Flagged')}
+                            label="Hold to Flag"
+                            holdingLabel="Flagging..."
+                            confirmedLabel="Flagged"
+                            className="px-2.5 py-1 font-semibold"
+                          />
                         </td>
                       </tr>
                     ))}
@@ -323,14 +330,14 @@ export default function AdminPortalPage() {
           {/* 4. CROP INTELLIGENCE */}
           {section === 'intelligence' && (
             <div className="space-y-4">
-              <h1 className="text-2xl font-bold text-[#24451F]">Crop Intelligence Monitoring</h1>
+              <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Crop Intelligence Monitoring</h1>
               <div className="space-y-3">
                 {(data.aiAnalyses || []).map((a) => (
-                  <div key={a.id} className="rounded-xl border border-[#C8D3A8] bg-white p-4 text-xs flex flex-wrap justify-between gap-2">
+                  <div key={a.id} className="rounded-md border border-[#C9D8C7] bg-white p-4 text-xs flex flex-wrap justify-between gap-2">
                     <div>
-                      <p className="font-bold text-[#24451F]">{a.id} • Farm {a.farmId} • {a.type.replace('_', ' ')}</p>
-                      <p className="text-[#24451F]">Declared: <strong>{a.declaredCrop}</strong> • AI Finding: <strong>{a.predictedCrop}</strong> {a.confidence != null ? `(${a.confidence}%)` : ''}</p>
-                      <p className="text-[#4D6648] mt-0.5">{a.notes}</p>
+                      <p className="font-bold text-[#204B37]">{a.id} • Farm {a.farmId} • {a.type.replace('_', ' ')}</p>
+                      <p className="text-[#204B37]">Declared: <strong>{a.declaredCrop}</strong> • AI Finding: <strong>{a.predictedCrop}</strong> {a.confidence != null ? `(${a.confidence}%)` : ''}</p>
+                      <p className="text-[#204B37]/70 mt-0.5">{a.notes}</p>
                     </div>
                     <StatusPill value={a.status} />
                   </div>
@@ -342,24 +349,30 @@ export default function AdminPortalPage() {
           {/* 5. INSURANCE MANAGEMENT */}
           {section === 'insurance' && (
             <div className="space-y-4">
-              <h1 className="text-2xl font-bold text-[#24451F]">Insurance Application Management</h1>
-              <div className="rounded-xl border border-[#C8D3A8] bg-white overflow-x-auto portal-scroll">
+              <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Insurance Application Management</h1>
+              <div className="rounded-md border border-[#C9D8C7] bg-white overflow-x-auto portal-scroll">
                 <table className="w-full text-left text-xs min-w-[760px]">
-                  <thead className="bg-[#F5E9B5] border-b border-[#A9B77B] text-[#24451F] uppercase">
+                  <thead className="bg-[#FFFFFF] border-b border-[#C9D8C7] text-[#204B37] uppercase">
                     <tr><th className="p-3">App ID</th><th className="p-3">Scheme</th><th className="p-3">Crop / Area</th><th className="p-3">Sum Insured</th><th className="p-3">Status</th><th className="p-3">Decision</th></tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E9EFDA]">
+                  <tbody className="divide-y divide-[#C9D8C7]">
                     {data.applications.map((a) => (
-                      <tr key={a.id} className="odd:bg-white even:bg-[#FFF8E5]/60">
-                        <td className="p-3 font-bold text-[#24451F]">{a.id}</td>
-                        <td className="p-3">{a.schemeCode}</td>
-                        <td className="p-3">{a.crop} • {a.areaHa} Ha</td>
-                        <td className="p-3">₹{a.sumInsured?.toLocaleString('en-IN')}</td>
+                      <tr key={a.id} className="odd:bg-white even:bg-white">
+                        <td className="p-3 font-bold text-[#204B37]">{a.id}</td>
+                        <td className="p-3 text-[#204B37]">{a.schemeCode}</td>
+                        <td className="p-3 text-[#204B37]">{a.crop} • {a.areaHa} Ha</td>
+                        <td className="p-3 text-[#204B37]">₹{a.sumInsured?.toLocaleString('en-IN')}</td>
                         <td className="p-3"><StatusPill value={a.status} /></td>
                         <td className="p-3 flex flex-wrap gap-1.5">
-                          <button type="button" onClick={() => updateAppStatus(a.id, 'Approved', 'Approved after document & parcel verification.')} className="rounded bg-[#4F7F2B] px-2.5 py-1 text-white font-semibold hover:bg-[#3E6621]">Approve</button>
-                          <button type="button" onClick={() => updateAppStatus(a.id, 'Pending Documents', 'Additional land/tenancy record requested.')} className="rounded border border-[#4F7F2B] px-2.5 py-1 text-[#4F7F2B] font-semibold hover:bg-[#E9EFDA]">Req Docs</button>
-                          <button type="button" onClick={() => updateAppStatus(a.id, 'Rejected', 'Ineligible or inconsistent application records.')} className="rounded border border-[#7D4447] px-2.5 py-1 text-[#7D4447] font-semibold">Reject</button>
+                          <button type="button" onClick={() => updateAppStatus(a.id, 'Approved', 'Approved after document & parcel verification.')} className="rounded bg-[#204B37] px-2.5 py-1 text-white font-semibold hover:bg-[#183829]">Approve</button>
+                          <button type="button" onClick={() => updateAppStatus(a.id, 'Pending Documents', 'Additional land/tenancy record requested.')} className="rounded border border-[#204B37] px-2.5 py-1 text-[#204B37] font-semibold hover:bg-[#FFFFFF]">Req Docs</button>
+                          <HoldToConfirmButton
+                            onConfirm={() => updateAppStatus(a.id, 'Rejected', 'Ineligible or inconsistent application records.')}
+                            label="Hold to Reject"
+                            holdingLabel="Rejecting..."
+                            confirmedLabel="Rejected"
+                            className="px-2.5 py-1 font-semibold"
+                          />
                         </td>
                       </tr>
                     ))}
@@ -372,20 +385,26 @@ export default function AdminPortalPage() {
           {/* 6. CLAIMS MANAGEMENT */}
           {section === 'claims' && (
             <div className="space-y-4">
-              <h1 className="text-2xl font-bold text-[#24451F]">Claims Management</h1>
+              <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Claims Management</h1>
               <div className="space-y-3">
                 {data.claims.map((c) => (
-                  <div key={c.id} className="rounded-xl border border-[#C8D3A8] bg-white p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div key={c.id} className="rounded-md border border-[#C9D8C7] bg-white p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="text-xs space-y-1">
-                      <p className="text-sm font-bold text-[#24451F]">{c.id} • Policy {c.policyId}</p>
-                      <p className="text-[#24451F]"><strong>{c.crop}</strong> — {c.cause} on {c.lossDate}</p>
-                      <p className="text-[#4D6648]">{c.description}</p>
+                      <p className="text-sm font-bold text-[#204B37]">{c.id} • Policy {c.policyId}</p>
+                      <p className="text-[#204B37]"><strong>{c.crop}</strong> — {c.cause} on {c.lossDate}</p>
+                      <p className="text-[#204B37]/70">{c.description}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <StatusPill value={c.status} />
-                      <button type="button" onClick={() => updateClaimStatus(c.id, 'Under Review', 'Survey assessment scheduled.')} className="rounded border border-[#C8D3A8] px-2.5 py-1 text-xs font-semibold">Review</button>
-                      <button type="button" onClick={() => updateClaimStatus(c.id, 'Approved', 'Claim approved after field verification.')} className="rounded bg-[#4F7F2B] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#3E6621]">Approve</button>
-                      <button type="button" onClick={() => updateClaimStatus(c.id, 'Rejected', 'Insufficient supporting loss evidence.')} className="rounded border border-[#7D4447] px-2.5 py-1 text-xs font-semibold text-[#7D4447]">Reject</button>
+                      <button type="button" onClick={() => updateClaimStatus(c.id, 'Under Review', 'Survey assessment scheduled.')} className="rounded border border-[#C9D8C7] bg-white px-2.5 py-1 text-xs font-semibold text-[#204B37] hover:bg-[#FFFFFF]">Review</button>
+                      <button type="button" onClick={() => updateClaimStatus(c.id, 'Approved', 'Claim approved after field verification.')} className="rounded bg-[#204B37] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#183829]">Approve</button>
+                      <HoldToConfirmButton
+                        onConfirm={() => updateClaimStatus(c.id, 'Rejected', 'Insufficient supporting loss evidence.')}
+                        label="Hold to Reject"
+                        holdingLabel="Rejecting..."
+                        confirmedLabel="Rejected"
+                        className="px-2.5 py-1 text-xs font-semibold"
+                      />
                     </div>
                   </div>
                 ))}
@@ -396,13 +415,13 @@ export default function AdminPortalPage() {
           {/* 7. DISCREPANCIES & AGENTS */}
           {section === 'discrepancies' && (
             <div className="space-y-5">
-              <h1 className="text-2xl font-bold text-[#24451F]">Discrepancies & Verification Agents</h1>
+              <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Discrepancies & Verification Agents</h1>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {data.agents.map((ag) => (
-                  <div key={ag.id} className="rounded-xl border border-[#C8D3A8] bg-[#F5E9B5] p-4 text-xs flex justify-between items-center">
+                  <div key={ag.id} className="rounded-md border border-[#C9D8C7] bg-[#FFFFFF] p-4 text-xs flex justify-between items-center">
                     <div>
-                      <p className="text-sm font-bold text-[#24451F]">{ag.name}</p>
-                      <p className="text-[#4D6648]">{ag.region}</p>
+                      <p className="text-sm font-bold text-[#204B37]">{ag.name}</p>
+                      <p className="text-[#204B37]/70">{ag.region}</p>
                     </div>
                     <StatusPill value={ag.status} />
                   </div>
@@ -410,11 +429,11 @@ export default function AdminPortalPage() {
               </div>
               <div className="space-y-3">
                 {data.discrepancyTickets.map((t) => (
-                  <div key={t.id} className="rounded-xl border border-[#C8D3A8] bg-white p-5 space-y-3">
+                  <div key={t.id} className="rounded-md border border-[#C9D8C7] bg-white p-5 space-y-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="text-sm font-bold text-[#24451F]">{t.id}: {t.type}</p>
-                        <p className="text-xs text-[#4D6648]">Farm {t.farmId} • {t.summary}</p>
+                        <p className="text-sm font-bold text-[#204B37]">{t.id}: {t.type}</p>
+                        <p className="text-xs text-[#204B37]/70">Farm {t.farmId} • {t.summary}</p>
                       </div>
                       <div className="flex gap-2">
                         <StatusPill value={t.severity} />
@@ -425,12 +444,18 @@ export default function AdminPortalPage() {
                       <select
                         value={t.assignedAgentId || ''}
                         onChange={(e) => updateTicket(t.id, { assignedAgentId: e.target.value })}
-                        className="rounded border border-[#C8D3A8] bg-white px-2.5 py-1 text-xs"
+                        className="rounded border border-[#C9D8C7] bg-white px-2.5 py-1 text-xs text-[#204B37]"
                       >
                         {data.agents.map((ag) => <option key={ag.id} value={ag.id}>Assign: {ag.name}</option>)}
                       </select>
-                      <button type="button" onClick={() => updateTicket(t.id, { status: 'Resolved', resolutionNotes: 'Verified and reconciled by operations desk.' })} className="rounded bg-[#4F7F2B] px-3 py-1 text-xs font-semibold text-white hover:bg-[#3E6621]">Mark Resolved</button>
-                      <button type="button" onClick={() => updateTicket(t.id, { status: 'Escalated' })} className="rounded border border-[#7D4447] px-3 py-1 text-xs font-semibold text-[#7D4447]">Escalate</button>
+                      <button type="button" onClick={() => updateTicket(t.id, { status: 'Resolved', resolutionNotes: 'Verified and reconciled by operations desk.' })} className="rounded bg-[#204B37] px-3 py-1 text-xs font-semibold text-white hover:bg-[#183829]">Mark Resolved</button>
+                      <HoldToConfirmButton
+                        onConfirm={() => updateTicket(t.id, { status: 'Escalated' })}
+                        label="Hold to Escalate"
+                        holdingLabel="Escalating..."
+                        confirmedLabel="Escalated"
+                        className="px-3 py-1 text-xs font-semibold"
+                      />
                     </div>
                   </div>
                 ))}
@@ -442,29 +467,29 @@ export default function AdminPortalPage() {
           {section === 'verification' && (
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-2">
-                <h1 className="text-2xl font-bold text-[#24451F]">Verification Reports & Audit Trail</h1>
-                <button type="button" onClick={() => window.print()} className="no-print inline-flex items-center gap-1.5 rounded-lg border border-[#4F7F2B] px-3.5 py-2 text-xs font-semibold text-[#4F7F2B]">
+                <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Verification Reports & Audit Trail</h1>
+                <button type="button" onClick={() => window.print()} className="no-print inline-flex items-center gap-1.5 rounded-sm border border-[#204B37] bg-white px-3.5 py-2 text-xs font-semibold text-[#204B37] hover:bg-[#FFFFFF]">
                   <Printer className="w-4 h-4" /> Print Report
                 </button>
               </div>
               <div className="space-y-3">
                 {data.verificationReports.map((v) => (
-                  <div key={v.id} className="rounded-xl border border-[#C8D3A8] bg-white p-4 text-xs flex justify-between gap-2">
+                  <div key={v.id} className="rounded-md border border-[#C9D8C7] bg-white p-4 text-xs flex justify-between gap-2">
                     <div>
-                      <p className="font-bold text-[#24451F]">{v.id} • Farm {v.farmId} — {v.confidenceLabel}</p>
-                      <p className="text-[#4D6648]">Declared: {v.declaredCrop} ({v.declaredAreaHa} Ha) • AI: {v.aiStatus} • Satellite: {v.satelliteStatus}</p>
+                      <p className="font-bold text-[#204B37]">{v.id} • Farm {v.farmId} — {v.confidenceLabel}</p>
+                      <p className="text-[#204B37]/70">Declared: {v.declaredCrop} ({v.declaredAreaHa} Ha) • AI: {v.aiStatus} • Satellite: {v.satelliteStatus}</p>
                     </div>
                     <StatusPill value={v.status} />
                   </div>
                 ))}
               </div>
-              <div className="rounded-xl border border-[#C8D3A8] bg-white p-5">
-                <h2 className="text-sm font-bold text-[#24451F] mb-2">System Audit Log</h2>
-                <ul className="divide-y divide-[#F5E9B5] text-xs">
+              <div className="rounded-md border border-[#C9D8C7] bg-white p-5">
+                <h2 className="text-sm font-bold text-[#204B37] mb-2">System Audit Log</h2>
+                <ul className="divide-y divide-[#C9D8C7] text-xs">
                   {data.auditLogs.map((a) => (
-                    <li key={a.id} className="py-2 flex flex-wrap justify-between gap-2">
+                    <li key={a.id} className="py-2 flex flex-wrap justify-between gap-2 text-[#204B37]">
                       <span><strong>{a.actorName}</strong> — {a.action} ({a.target}): {a.details}</span>
-                      <span className="text-[#4D6648]">{a.createdAt.slice(0, 16).replace('T', ' ')}</span>
+                      <span className="text-[#204B37]/70">{a.createdAt.slice(0, 16).replace('T', ' ')}</span>
                     </li>
                   ))}
                 </ul>
@@ -475,18 +500,18 @@ export default function AdminPortalPage() {
           {/* 9. GRIEVANCES */}
           {section === 'grievances' && (
             <div className="space-y-4">
-              <h1 className="text-2xl font-bold text-[#24451F]">Grievance Management</h1>
+              <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Grievance Management</h1>
               {data.grievances.map((g) => (
-                <div key={g.id} className="rounded-xl border border-[#C8D3A8] bg-white p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div key={g.id} className="rounded-md border border-[#C9D8C7] bg-white p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="text-xs space-y-1">
-                    <p className="text-sm font-bold text-[#24451F]">{g.id}: {g.subject}</p>
-                    <p className="text-[#4D6648]">{g.category} • {g.district}, {g.state} — {g.description}</p>
-                    {g.response && <p className="text-[#4F7F2B] font-medium">Response: {g.response}</p>}
+                    <p className="text-sm font-bold text-[#204B37]">{g.id}: {g.subject}</p>
+                    <p className="text-[#204B37]/70">{g.category} • {g.district}, {g.state} — {g.description}</p>
+                    {g.response && <p className="text-[#204B37] font-medium">Response: {g.response}</p>}
                   </div>
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <StatusPill value={g.status} />
-                    <button type="button" onClick={() => updateGrievance(g.id, 'In Progress', 'Assigned to verification desk for follow-up.')} className="rounded border border-[#C8D3A8] px-2.5 py-1 text-xs font-semibold">Mark In Progress</button>
-                    <button type="button" onClick={() => updateGrievance(g.id, 'Resolved', 'Resolved by DHAAN Administration Desk.')} className="rounded bg-[#4F7F2B] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#3E6621]">Resolve</button>
+                    <button type="button" onClick={() => updateGrievance(g.id, 'In Progress', 'Assigned to verification desk for follow-up.')} className="rounded border border-[#C9D8C7] bg-white px-2.5 py-1 text-xs font-semibold text-[#204B37] hover:bg-[#FFFFFF]">Mark In Progress</button>
+                    <button type="button" onClick={() => updateGrievance(g.id, 'Resolved', 'Resolved by DHAAN Administration Desk.')} className="rounded bg-[#204B37] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#183829]">Resolve</button>
                   </div>
                 </div>
               ))}
@@ -496,12 +521,12 @@ export default function AdminPortalPage() {
           {/* 10. NOTIFICATIONS */}
           {section === 'notifications' && (
             <div className="space-y-4">
-              <h1 className="text-2xl font-bold text-[#24451F]">Admin Notifications</h1>
-              <div className="rounded-xl border border-[#C8D3A8] bg-white divide-y divide-[#F5E9B5]">
+              <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#204B37]">Admin Notifications</h1>
+              <div className="rounded-md border border-[#C9D8C7] bg-white divide-y divide-[#C9D8C7]">
                 {(data.notifications || []).map((n) => (
                   <div key={n.id} className="p-4 text-sm">
-                    <p className="font-bold text-[#24451F]">{n.title}</p>
-                    <p className="text-xs text-[#4D6648] mt-0.5">{n.message}</p>
+                    <p className="font-bold text-[#204B37]">{n.title}</p>
+                    <p className="text-xs text-[#204B37]/70 mt-0.5">{n.message}</p>
                   </div>
                 ))}
               </div>
@@ -510,9 +535,9 @@ export default function AdminPortalPage() {
 
           {/* 11. SETTINGS */}
           {section === 'settings' && (
-            <div className="rounded-xl border border-[#C8D3A8] bg-white p-6 space-y-3">
-              <h1 className="text-xl font-bold text-[#24451F]">Administration & Engine Settings</h1>
-              <ul className="space-y-2 text-sm text-[#24451F]">
+            <div className="rounded-md border border-[#C9D8C7] bg-white p-6 space-y-3">
+              <h1 className="font-serif-editorial text-2xl sm:text-3xl font-semibold tracking-tight text-[#204B37]">Administration & Engine Settings</h1>
+              <ul className="space-y-2 text-sm text-[#204B37]">
                 <li><strong>Database:</strong> Persistent local JSON store (<code>server/data/dhaan-db.json</code>)</li>
                 <li><strong>Auth Security:</strong> <code>scrypt</code> password hashing + HMAC-SHA256 signed role tokens</li>
                 <li><strong>Weather API:</strong> Open-Meteo live forecast integration (active, no key required)</li>
@@ -522,7 +547,8 @@ export default function AdminPortalPage() {
             </div>
           )}
         </>
-      )}
+        )}
+      </SkeletonHandoff>
     </PortalLayout>
   );
 }

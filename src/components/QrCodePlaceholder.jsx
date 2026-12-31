@@ -18,7 +18,7 @@ export default function QrCodePlaceholder({ url, label }) {
       width: 144,
       margin: 1,
       color: {
-        dark: '#24451F',
+        dark: '#204B37',
         light: '#FFFFFF',
       },
       errorCorrectionLevel: 'M',
@@ -37,14 +37,14 @@ export default function QrCodePlaceholder({ url, label }) {
 
   if (!url) {
     return (
-      <div className="inline-flex h-20 w-20 items-center justify-center rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] p-2 text-center text-[10px] font-medium text-[#4D6648]">
+      <div className="inline-flex h-20 w-20 items-center justify-center rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-2 text-center text-[10px] font-medium text-[#6F9272]">
         QR Unavailable
       </div>
     );
   }
 
   return (
-    <div className="inline-flex flex-col items-center gap-1 rounded-lg border border-[#C8D3A8] bg-white p-1.5">
+    <div className="inline-flex flex-col items-center gap-1 rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-1.5">
       {dataUrl ? (
         <img
           src={dataUrl}
@@ -54,9 +54,9 @@ export default function QrCodePlaceholder({ url, label }) {
           className="h-[68px] w-[68px] rounded-sm"
         />
       ) : (
-        <div className="h-[68px] w-[68px] animate-pulse rounded bg-[#F5E9B5]" aria-hidden="true" />
+        <div className="h-[68px] w-[68px] animate-pulse rounded-sm bg-[#FFFFFF]" aria-hidden="true" />
       )}
-      <span className="text-[10px] font-semibold tracking-wide uppercase text-[#24451F]">
+      <span className="text-[10px] font-medium tracking-wider uppercase text-[#204B37]">
         Scan to Open
       </span>
     </div>

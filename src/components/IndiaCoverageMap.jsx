@@ -124,9 +124,9 @@ export default function IndiaCoverageMap({
         let fillColor = (STATE_STATUS_COLORS[status] || STATE_STATUS_COLORS['Non-Participating']).fill;
         if (schemeFilter === 'RWBCIS') {
           const rwStr = rwInfo?.rwbcis || 'Notification Data Unavailable';
-          if (rwStr.includes('WINDS')) fillColor = '#8DBB55';
-          else if (rwStr === 'Non-Participating') fillColor = '#C8D3A8';
-          else fillColor = '#C8D3A8';
+          if (rwStr.includes('WINDS')) fillColor = '#6F9272';
+          else if (rwStr === 'Non-Participating') fillColor = '#C9D8C7';
+          else fillColor = '#C9D8C7';
         }
 
         const matchesFilter = statusFilter === 'All' || status === statusFilter;
@@ -134,9 +134,9 @@ export default function IndiaCoverageMap({
 
         return {
           fillColor,
-          color: isSelected ? '#24451F' : '#FFFFFF',
+          color: isSelected ? '#204B37' : '#FFFFFF',
           weight: isSelected ? 2.8 : 1.1,
-          fillOpacity: !matchesFilter ? 0.14 : isSelected ? 0.72 : 0.48,
+          fillOpacity: !matchesFilter ? 0.14 : isSelected ? 0.72 : 0.52,
         };
       },
       onEachFeature: (feature, layer) => {
@@ -148,8 +148,8 @@ export default function IndiaCoverageMap({
         const rwLabel = rwInfo?.rwbcis || 'Notification Data Unavailable';
 
         layer.bindTooltip(
-          `<div style="font-family:Noto Sans,sans-serif;font-size:12px;">
-            <strong style="color:#24451F;">${name}</strong><br/>
+          `<div style="font-family:Inter,sans-serif;font-size:12px;">
+            <strong style="color:#204B37;">${name}</strong><br/>
             <span>PMFBY: ${statusLabel}</span><br/>
             <span>RWBCIS: ${rwLabel}</span>
           </div>`,
@@ -187,18 +187,18 @@ export default function IndiaCoverageMap({
       const colors = STATE_STATUS_COLORS[s.status] || STATE_STATUS_COLORS['Non-Participating'];
       const marker = L.circleMarker([s.lat, s.lng], {
         radius: isSelected ? 7 : 4.5,
-        fillColor: isSelected ? '#8DBB55' : colors.fill,
+        fillColor: isSelected ? '#B8CEB5' : colors.fill,
         color: '#FFFFFF',
         weight: isSelected ? 2 : 1.2,
         fillOpacity: 0.95,
       });
 
       marker.bindPopup(
-        `<div style="font-family:Noto Sans,sans-serif;font-size:12px;line-height:1.45;min-width:190px;">
-          <strong style="color:#24451F;font-size:13px;">${s.name}</strong><br/>
-          <span style="display:inline-block;margin:4px 0;padding:1px 6px;border-radius:4px;background:#F5E9B5;color:#24451F;font-weight:600;font-size:11px;">${STATE_STATUS_COLORS[s.status]?.label || s.status}</span><br/>
-          <span style="color:#4D6648;">${s.notes}</span><br/>
-          <a href="${OFFICIAL_LINKS.stateWiseReport}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;color:#4F7F2B;font-weight:600;text-decoration:underline;">View official state report ↗</a>
+        `<div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.45;min-width:190px;">
+          <strong style="color:#204B37;font-size:13px;">${s.name}</strong><br/>
+          <span style="display:inline-block;margin:4px 0;padding:1px 6px;border-radius:2px;background:#FFFFFF;color:#204B37;font-weight:600;font-size:11px;">${STATE_STATUS_COLORS[s.status]?.label || s.status}</span><br/>
+          <span style="color:#6F9272;">${s.notes}</span><br/>
+          <a href="${OFFICIAL_LINKS.stateWiseReport}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;color:#204B37;font-weight:600;text-decoration:underline;">View official state report ↗</a>
         </div>`
       );
 
@@ -225,26 +225,38 @@ export default function IndiaCoverageMap({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       {/* Real Leaflet + OSM Map */}
       <div className="lg:col-span-8">
-        <div className="relative overflow-hidden rounded-xl border border-[#C8D3A8] bg-[#FFF8E5]">
+        <div className="relative overflow-hidden rounded-sm border border-[#C9D8C7] bg-[#FFFFFF]">
           {loadError ? (
-            <div className="flex h-[430px] items-center justify-center p-6 text-center text-sm text-[#7D4447]">
+            <div className="flex h-[430px] items-center justify-center p-6 text-center text-sm text-[#5E2135] bg-[#F3E7EA]">
               {loadError}
             </div>
           ) : (
-            <div
-              ref={containerRef}
-              className="h-[380px] sm:h-[460px] w-full z-0"
-              aria-label="Interactive OpenStreetMap of India showing PMFBY state participation status"
-            />
+            <div className="relative">
+              {!geoData && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 skeleton-shimmer"
+                >
+                  <span className="rounded-sm bg-[#FFFFFF] border border-[#C9D8C7] px-3 py-1 text-xs font-medium text-[#204B37]">
+                    Loading India State Boundaries...
+                  </span>
+                </div>
+              )}
+              <div
+                ref={containerRef}
+                className={`h-[380px] sm:h-[460px] w-full z-0 ${geoData ? 'handoff-reveal' : ''}`}
+                aria-label="Interactive OpenStreetMap of India showing PMFBY state participation status"
+              />
+            </div>
           )}
         </div>
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4D6648]">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6F9272]">
           <span>Interactive OpenStreetMap with 36 modern Indian State & UT boundaries. Drag to pan, use +/− to zoom, or click any state.</span>
           <div className="flex flex-wrap items-center gap-3">
             {Object.entries(STATE_STATUS_COLORS).map(([key, cfg]) => (
               <span key={key} className="inline-flex items-center gap-1.5">
                 <span
-                  className="inline-block h-3 w-3 rounded-sm border border-[#24451F]/30"
+                  className="inline-block h-3 w-3 rounded-sm border border-[#204B37]/25"
                   style={{ backgroundColor: cfg.fill }}
                   aria-hidden="true"
                 />
@@ -257,23 +269,23 @@ export default function IndiaCoverageMap({
 
       {/* Selected State Details & Accessible Selector */}
       <div className="lg:col-span-4 space-y-4">
-        <div className="rounded-xl border border-[#C8D3A8] bg-[#F5E9B5] p-4">
+        <div className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-4">
           <div className="flex items-start gap-2.5">
-            <MapPin className="w-5 h-5 text-[#4F7F2B] shrink-0 mt-0.5" />
+            <MapPin className="w-4 h-4 text-[#204B37] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold uppercase tracking-wide text-[#4F7F2B]">
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#204B37]">
                 Selected Region
               </p>
-              <h3 className="text-base font-bold text-[#24451F]">
+              <h3 className="font-serif-editorial text-xl font-medium text-[#204B37]">
                 {selectedInfo ? selectedInfo.name : 'All India (36 States & UTs)'}
               </h3>
               {selectedInfo ? (
                 <div className="mt-2 space-y-2">
-                  <span className="inline-flex rounded bg-white border border-[#C8D3A8] px-2 py-0.5 text-xs font-semibold text-[#24451F]">
+                  <span className="inline-flex rounded-sm bg-[#FFFFFF] border border-[#C9D8C7] px-2 py-0.5 text-xs font-medium text-[#204B37]">
                     {STATE_STATUS_COLORS[selectedInfo.status]?.label || selectedInfo.status}
                   </span>
-                  <p className="text-xs leading-relaxed text-[#24451F]">{selectedInfo.notes}</p>
-                  <p className="text-[11px] text-[#4D6648]">
+                  <p className="text-xs leading-relaxed text-[#204B37]/80">{selectedInfo.notes}</p>
+                  <p className="text-[11px] text-[#6F9272]">
                     Live district-level insured area, premium, and claims data are currently
                     unavailable on this interface. View verified live figures directly on the
                     official portal:
@@ -283,22 +295,22 @@ export default function IndiaCoverageMap({
                       href={OFFICIAL_LINKS.stateWiseReport}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F7F2B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#3E6621]"
+                      className="inline-flex items-center gap-1.5 rounded-sm bg-[#204B37] px-3 py-1.5 text-xs font-medium text-[#FFFFFF] hover:bg-[#183829]"
                     >
                       <span>Official State Report</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
                     </a>
                     <button
                       type="button"
                       onClick={() => onSelectState?.('All States')}
-                      className="rounded-lg border border-[#C8D3A8] bg-white px-3 py-1.5 text-xs font-semibold text-[#24451F] hover:bg-[#FFF8E5]"
+                      className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#204B37] hover:bg-[#FFFFFF]"
                     >
                       Reset
                     </button>
                   </div>
                 </div>
               ) : (
-                <p className="mt-1.5 text-xs leading-relaxed text-[#24451F]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#204B37]/75">
                   Click any state boundary on the map or choose from the list below to inspect
                   PMFBY participation status and open official state-wise reports.
                 </p>
@@ -307,11 +319,11 @@ export default function IndiaCoverageMap({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#C8D3A8] bg-white overflow-hidden">
-          <div className="border-b border-[#F5E9B5] bg-[#FFF8E5] px-3.5 py-2.5 text-xs font-bold uppercase tracking-wide text-[#4D6648]">
+        <div className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] overflow-hidden">
+          <div className="border-b border-[#C9D8C7] bg-[#FFFFFF] px-3.5 py-2.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#204B37]/75">
             States & Union Territories ({filteredList.length})
           </div>
-          <ul className="max-h-[290px] overflow-y-auto divide-y divide-[#F5E9B5] portal-scroll">
+          <ul className="max-h-[290px] overflow-y-auto divide-y divide-[#C9D8C7]/50 portal-scroll">
             {filteredList.map((s) => {
               const isSelected = selectedState === s.name;
               const colors = STATE_STATUS_COLORS[s.status] || STATE_STATUS_COLORS['Non-Participating'];
@@ -322,16 +334,16 @@ export default function IndiaCoverageMap({
                     onClick={() => onSelectState?.(isSelected ? 'All States' : s.name)}
                     className={`w-full flex items-center justify-between gap-2 px-3.5 py-2 text-left text-xs transition-colors ${
                       isSelected
-                        ? 'bg-[#F5E9B5] font-bold text-[#24451F]'
-                        : 'text-[#24451F] hover:bg-[#FFF8E5]'
+                        ? 'bg-[#FFFFFF] font-semibold text-[#204B37]'
+                        : 'text-[#204B37] hover:bg-[#FFFFFF]/45'
                     }`}
                   >
                     <span className="truncate">{s.name}</span>
                     <span
-                      className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                      className="shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-medium"
                       style={{
-                        backgroundColor: s.status === 'Non-Participating' ? '#C8D3A8' : s.status === 'Rejoined' ? '#F5E9B5' : '#F5E9B5',
-                        color: s.status === 'Non-Participating' ? '#4D6648' : s.status === 'Rejoined' ? '#8DBB55' : '#24451F',
+                        backgroundColor: s.status === 'Non-Participating' ? '#FFFFFF' : s.status === 'Rejoined' ? '#B8CEB5' : '#204B37',
+                        color: s.status === 'Non-Participating' ? '#5A6B5E' : s.status === 'Rejoined' ? '#204B37' : '#FFFFFF',
                       }}
                     >
                       {colors.label.split(' ')[0]}

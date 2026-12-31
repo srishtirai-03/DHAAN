@@ -50,10 +50,10 @@ export default function FarmLocationsMap({ farms = [], selectedFarmId, onSelectF
       const isSelected = f.id === selectedFarmId;
       const color =
         f.verificationStatus === 'Discrepancy Flagged'
-          ? '#7D4447'
+          ? '#792E46'
           : f.verificationStatus === 'Verified'
-          ? '#4F7F2B'
-          : '#8DBB55';
+          ? '#204B37'
+          : '#6F9272';
       const marker = L.circleMarker([lat, lng], {
         radius: isSelected ? 10 : 7,
         fillColor: color,
@@ -62,8 +62,8 @@ export default function FarmLocationsMap({ farms = [], selectedFarmId, onSelectF
         fillOpacity: 0.92,
       });
       marker.bindPopup(
-        `<div style="font-family:Noto Sans,sans-serif;font-size:12px;">
-          <strong style="color:#24451F;">${f.name}</strong><br/>
+        `<div style="font-family:Inter,sans-serif;font-size:12px;">
+          <strong style="color:#204B37;">${f.name}</strong><br/>
           <span>Parcel: ${f.parcelId}</span><br/>
           <span>Crop: ${f.crop} (${f.areaHa} Ha)</span><br/>
           <span>Status: <strong>${f.verificationStatus}</strong></span>
@@ -81,7 +81,7 @@ export default function FarmLocationsMap({ farms = [], selectedFarmId, onSelectF
   return (
     <div
       ref={ref}
-      className="h-[300px] sm:h-[340px] w-full rounded-xl border border-[#C8D3A8] overflow-hidden z-0"
+      className="h-[300px] sm:h-[340px] w-full rounded-sm border border-[#C9D8C7] overflow-hidden z-0"
       aria-label="Interactive OpenStreetMap showing registered farm GPS locations"
     />
   );

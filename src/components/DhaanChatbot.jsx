@@ -1,14 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  MessageSquareText,
   X,
   Send,
-  Trash2,
   Mic,
   MicOff,
-  Volume2,
-  VolumeX,
   Phone,
   ExternalLink,
   AlertCircle,
@@ -19,6 +15,12 @@ import {
 } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { OFFICIAL_LINKS } from '../data/officialLinks';
+import {
+  HoldToConfirmButton,
+  MagneticButton,
+  OriginAwareMenu,
+  SquashToggle,
+} from './MotionPrimitives';
 
 const WELCOME_MESSAGE = {
   en: 'Namaste! Welcome to your Crop Insurance Assistant. I can help you understand crop insurance schemes, eligibility, premium calculations, crop-loss reporting, claims and government support.\n\nHow can I help you today?',
@@ -285,41 +287,45 @@ export default function DhaanChatbot() {
 
   return (
     <>
-      {/* Floating launcher button */}
+      {/* Floating Magnetic Launcher Button */}
       {!open && (
-        <button
+        <MagneticButton
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open DHAAN AI Assistant chatbot"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full border-2 border-[#4F7F2B] bg-[#8DBB55] px-4 py-3 text-[#24451F] shadow-xl hover:bg-[#7AA845] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F7F2B] transition-all"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-sm border border-[#204B37] bg-[#204B37] px-3.5 sm:px-4 py-2.5 text-[#FFFFFF] hover:bg-[#204B37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#204B37] transition-all"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#4F7F2B]">
-            <Bot className="w-5 h-5" aria-hidden="true" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-[#FFFFFF] text-[#204B37]">
+            <Bot className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
           </span>
-          <span className="hidden sm:inline text-sm font-bold tracking-tight">
+          <span className="hidden sm:inline text-xs font-medium tracking-wide uppercase">
             DHAAN AI Assistant
           </span>
-          <MessageSquareText className="w-4 h-4 sm:hidden" aria-hidden="true" />
-        </button>
+          <span className="inline-flex items-center gap-1 rounded-sm bg-[#204B37] px-2 py-1 text-[#FFFFFF]" aria-hidden="true">
+            <Mic className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <Phone className="w-3.5 h-3.5" strokeWidth={1.5} />
+          </span>
+        </MagneticButton>
       )}
 
-      {/* Open Chat Window */}
-      {open && (
-        <aside
-          role="dialog"
-          aria-modal="false"
-          aria-label="DHAAN AI Assistant"
-          className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex flex-col sm:w-[400px] max-w-[100vw] h-[min(610px,calc(100vh-2rem))] rounded-2xl border border-[#C8D3A8] bg-white shadow-2xl overflow-hidden"
-        >
+      {/* Open Chat Window (Origin-Aware from Bottom-Right Launcher) */}
+      <OriginAwareMenu
+        open={open}
+        origin="bottom-right"
+        role="dialog"
+        aria-modal="false"
+        aria-label="DHAAN AI Assistant"
+        className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex flex-col sm:w-[400px] max-w-[100vw] h-[min(610px,calc(100vh-2rem))] rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] overflow-hidden"
+      >
           {/* Header */}
-          <div className="flex items-center justify-between gap-2 border-b border-[#A9B77B] bg-[#DCE8C3] px-4 py-3 text-[#24451F]">
+          <div className="flex items-center justify-between gap-2 border-b border-[#C9D8C7] bg-[#204B37] px-4 py-3 text-[#FFFFFF]">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#8DBB55] text-[#24451F] shrink-0">
-                <Bot className="w-5 h-5" aria-hidden="true" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-[#204B37] text-[#FFFFFF] shrink-0">
+                <Bot className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-sm font-bold truncate text-[#24451F]">DHAAN AI Assistant</h2>
-                <p className="text-[11px] text-[#3D5938] truncate">
+                <h2 className="font-serif-editorial text-lg font-medium truncate text-[#FFFFFF] leading-tight">DHAAN AI Assistant</h2>
+                <p className="text-[11px] text-[#B8CEB5] truncate">
                   {!backendStatus.checked
                     ? 'Checking service status...'
                     : backendStatus.reachable && backendStatus.configured
@@ -333,8 +339,8 @@ export default function DhaanChatbot() {
 
             <div className="flex items-center gap-1 shrink-0">
               {/* Language Selector */}
-              <div className="inline-flex items-center gap-1 rounded border border-[#A9B77B] bg-white/80 px-1.5 py-0.5">
-                <Globe className="w-3 h-3 text-[#4F7F2B]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1 rounded-sm border border-[#FFFFFF]/25 bg-[#FFFFFF]/10 px-1.5 py-0.5">
+                <Globe className="w-3 h-3 text-[#B8CEB5]" strokeWidth={1.5} aria-hidden="true" />
                 <label htmlFor="chat-lang" className="sr-only">
                   Chatbot language
                 </label>
@@ -342,44 +348,40 @@ export default function DhaanChatbot() {
                   id="chat-lang"
                   value={chatLang}
                   onChange={(e) => setChatLang(e.target.value)}
-                  className="bg-transparent text-[11px] font-semibold text-[#24451F] focus:outline-none cursor-pointer"
+                  className="bg-transparent text-[11px] font-medium text-[#FFFFFF] focus:outline-none cursor-pointer"
                 >
                   {SUPPORTED_CHAT_LANGUAGES.map((l) => (
-                    <option key={l.code} value={l.code} className="text-[#24451F]">
+                    <option key={l.code} value={l.code} className="text-[#204B37]">
                       {l.label}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* Voice read-aloud toggle (only when supported) */}
+              {/* Voice read-aloud toggle (SquashToggle when supported) */}
               {hasSpeechSynth && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (voiceEnabled) window.speechSynthesis.cancel();
-                    setVoiceEnabled((v) => !v);
+                <SquashToggle
+                  size="sm"
+                  checked={voiceEnabled}
+                  onChange={(next) => {
+                    if (!next) window.speechSynthesis.cancel();
+                    setVoiceEnabled(next);
                   }}
-                  title={voiceEnabled ? 'Mute voice replies' : 'Enable voice replies'}
-                  aria-label={voiceEnabled ? 'Mute voice replies' : 'Enable voice replies'}
-                  className={`rounded p-1.5 transition-colors ${
-                    voiceEnabled ? 'bg-[#8DBB55] text-[#24451F]' : 'text-[#24451F] hover:bg-[#E9EFDA]'
-                  }`}
-                >
-                  {voiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-                </button>
+                  ariaLabel={voiceEnabled ? 'Mute voice replies' : 'Enable voice replies'}
+                />
               )}
 
               {messages.length > 0 && (
-                <button
-                  type="button"
-                  onClick={clearChat}
-                  title="Clear chat"
-                  aria-label="Clear chat conversation"
-                  className="rounded p-1.5 text-[#24451F] hover:bg-[#E9EFDA]"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <HoldToConfirmButton
+                  onConfirm={clearChat}
+                  holdDurationMs={750}
+                  label="Clear"
+                  holdingLabel="Hold..."
+                  confirmedLabel="Cleared"
+                  variant="danger"
+                  title="Hold to clear conversation"
+                  className="px-2 py-1 text-[10px] font-bold"
+                />
               )}
 
               <button
@@ -387,24 +389,24 @@ export default function DhaanChatbot() {
                 onClick={() => setOpen(false)}
                 title="Close assistant"
                 aria-label="Close DHAAN AI Assistant"
-                className="rounded p-1.5 text-[#24451F] hover:bg-[#E9EFDA]"
+                className="rounded-sm p-1.5 text-[#FFFFFF] hover:bg-[#FFFFFF]/15"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto bg-[#FFF8E5] p-3.5 space-y-3 portal-scroll">
+          <div className="flex-1 overflow-y-auto bg-[#FFFFFF] p-3.5 space-y-3 portal-scroll">
             {/* Welcome bubble */}
-            <div className="rounded-xl rounded-tl-sm border border-[#C8D3A8] bg-white p-3.5 text-xs sm:text-[13px] leading-relaxed text-[#24451F] shadow-2xs whitespace-pre-line">
+            <div className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-3.5 text-xs sm:text-[13px] leading-relaxed text-[#204B37] whitespace-pre-line">
               {WELCOME_MESSAGE[chatLang]}
             </div>
 
             {/* Setup transparency note if AI API key is not configured */}
             {backendStatus.checked && !backendStatus.configured && messages.length === 0 && (
-              <div className="rounded-lg border border-[#8DBB55]/60 bg-[#F5E9B5] px-3 py-2 text-[11px] leading-relaxed text-[#24451F] flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-[#4F7F2B] shrink-0 mt-0.5" />
+              <div className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-3 py-2 text-[11px] leading-relaxed text-[#204B37] flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-[#204B37] shrink-0 mt-0.5" strokeWidth={1.5} />
                 <div>
                   <strong>Backend AI Setup Note:</strong>{' '}
                   {backendStatus.reachable
@@ -418,7 +420,7 @@ export default function DhaanChatbot() {
             {/* Suggested questions (shown at start of conversation) */}
             {messages.length === 0 && (
               <div className="space-y-1.5 pt-1">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-[#4D6648] px-1">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#6F9272] px-1">
                   {chatLang === 'hi' ? 'सुझाए गए प्रश्न' : 'Suggested Questions'}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -427,7 +429,7 @@ export default function DhaanChatbot() {
                       key={q}
                       type="button"
                       onClick={() => sendMessage(q)}
-                      className="rounded-full border border-[#7AA845]/60 bg-[#F5E9B5] px-3 py-1.5 text-left text-xs font-semibold text-[#24451F] hover:bg-[#8DBB55] transition-colors"
+                      className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-3 py-1.5 text-left text-xs font-medium text-[#204B37] hover:border-[#204B37] hover:text-[#204B37] transition-colors"
                     >
                       {q}
                     </button>
@@ -445,30 +447,30 @@ export default function DhaanChatbot() {
                   className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[90%] rounded-xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-2xs ${
+                    className={`max-w-[90%] rounded-sm px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
                       isUser
-                        ? 'rounded-tr-sm border border-[#A9B77B] bg-[#DCE8C3] text-[#24451F] font-medium'
+                        ? 'border border-[#204B37] bg-[#204B37] text-[#FFFFFF]'
                         : msg.isError
-                        ? 'rounded-tl-sm border border-[#8DBB55]/70 bg-[#F5E9B5] text-[#24451F]'
-                        : 'rounded-tl-sm border border-[#C8D3A8] bg-white text-[#24451F]'
+                        ? 'border border-[#792E46]/40 bg-[#F3E7EA] text-[#5E2135]'
+                        : 'border border-[#C9D8C7] bg-[#FFFFFF] text-[#204B37]'
                     }`}
                   >
                     <p className="whitespace-pre-line">{msg.content}</p>
 
                     {/* Verified RAG snippets when API key isn't configured yet */}
                     {msg.retrievedSnippets?.length > 0 && (
-                      <div className="mt-2.5 space-y-2 border-t border-[#8DBB55]/40 pt-2">
-                        <p className="text-[11px] font-bold uppercase tracking-wide text-[#24451F] flex items-center gap-1">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#4F7F2B]" />
+                      <div className="mt-2.5 space-y-2 border-t border-[#C9D8C7] pt-2">
+                        <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#204B37] flex items-center gap-1">
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#204B37]" strokeWidth={1.5} />
                           Retrieved Official Guidance
                         </p>
                         {msg.retrievedSnippets.slice(0, 2).map((snip) => (
                           <div
                             key={snip.title}
-                            className="rounded-lg border border-[#C8D3A8] bg-white p-2.5 text-xs text-[#24451F]"
+                            className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF]/50 p-2.5 text-xs text-[#204B37]"
                           >
-                            <p className="font-bold text-[#24451F]">{snip.title}</p>
-                            <p className="mt-1 text-[11px] leading-relaxed text-[#4D6648]">
+                            <p className="font-semibold text-[#204B37]">{snip.title}</p>
+                            <p className="mt-1 text-[11px] leading-relaxed text-[#204B37]/75">
                               {snip.content}
                             </p>
                           </div>
@@ -478,14 +480,14 @@ export default function DhaanChatbot() {
 
                     {/* Quick Action Links */}
                     {msg.links?.length > 0 && (
-                      <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#F5E9B5] pt-2">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#C9D8C7]/60 pt-2">
                         {msg.links.map((link) =>
                           link.internal ? (
                             <Link
                               key={link.url}
                               to={link.url}
                               onClick={() => setOpen(false)}
-                              className="inline-flex items-center gap-1 rounded-md border border-[#4F7F2B]/40 bg-[#F5E9B5] px-2.5 py-1 text-[11px] font-semibold text-[#24451F] hover:bg-[#4F7F2B] hover:text-white transition-colors"
+                              className="inline-flex items-center gap-1 rounded-sm border border-[#204B37]/40 bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-medium text-[#204B37] hover:bg-[#204B37] hover:text-[#FFFFFF] transition-colors"
                             >
                               <span>{link.label}</span>
                             </Link>
@@ -495,10 +497,10 @@ export default function DhaanChatbot() {
                               href={link.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-md border border-[#4F7F2B]/40 bg-[#F5E9B5] px-2.5 py-1 text-[11px] font-semibold text-[#24451F] hover:bg-[#4F7F2B] hover:text-white transition-colors"
+                              className="inline-flex items-center gap-1 rounded-sm border border-[#204B37]/40 bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-medium text-[#204B37] hover:bg-[#204B37] hover:text-[#FFFFFF] transition-colors"
                             >
                               <span>{link.label}</span>
-                              <ExternalLink className="w-3 h-3" />
+                              <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
                             </a>
                           )
                         )}
@@ -507,7 +509,7 @@ export default function DhaanChatbot() {
 
                     {/* Sources */}
                     {msg.sources?.length > 0 && !msg.isError && (
-                      <p className="mt-2 text-[10px] text-[#4D6648]">
+                      <p className="mt-2 text-[10px] text-[#6F9272]">
                         Sources: {msg.sources.map((s) => s.source).join(' • ')}
                       </p>
                     )}
@@ -518,8 +520,8 @@ export default function DhaanChatbot() {
 
             {loading && (
               <div className="flex justify-start">
-                <div className="inline-flex items-center gap-2 rounded-xl rounded-tl-sm border border-[#C8D3A8] bg-white px-3.5 py-2.5 text-xs text-[#4D6648]">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#4F7F2B]" />
+                <div className="inline-flex items-center gap-2 rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-3.5 py-2.5 text-xs text-[#6F9272]">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#204B37]" strokeWidth={1.5} />
                   <span>{chatLang === 'hi' ? 'सत्यापित जानकारी खोज रहे हैं...' : 'Retrieving official guidance...'}</span>
                 </div>
               </div>
@@ -529,11 +531,11 @@ export default function DhaanChatbot() {
           </div>
 
           {/* Helpline Strip */}
-          <div className="flex items-center justify-between gap-2 border-t border-[#C8D3A8] bg-[#F5E9B5] px-3.5 py-1.5 text-[11px] text-[#24451F]">
+          <div className="flex items-center justify-between gap-2 border-t border-[#C9D8C7] bg-[#FFFFFF] px-3.5 py-1.5 text-[11px] text-[#204B37]">
             <span className="inline-flex items-center gap-1 font-medium">
-              <Phone className="w-3 h-3 text-[#4F7F2B]" />
+              <Phone className="w-3 h-3 text-[#792E46]" strokeWidth={1.5} />
               Human Help:{' '}
-              <a href={`tel:${OFFICIAL_LINKS.helplineNumber}`} className="font-bold hover:underline">
+              <a href={`tel:${OFFICIAL_LINKS.helplineNumber}`} className="font-semibold text-[#792E46] hover:underline">
                 14447
               </a>
             </span>
@@ -541,17 +543,17 @@ export default function DhaanChatbot() {
               href={OFFICIAL_LINKS.webAiBot}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-[#4F7F2B] hover:underline"
+              className="inline-flex items-center gap-1 font-medium text-[#204B37] hover:underline"
             >
               <span>Official Web Bot</span>
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
             </a>
           </div>
 
           {/* Input Bar */}
           <form
             onSubmit={handleFormSubmit}
-            className="flex items-center gap-2 border-t border-[#C8D3A8] bg-white p-2.5"
+            className="flex items-center gap-2 border-t border-[#C9D8C7] bg-[#FFFFFF] p-2.5"
           >
             <label htmlFor="dhaan-chat-input" className="sr-only">
               Type your crop insurance question
@@ -567,7 +569,7 @@ export default function DhaanChatbot() {
                   ? 'अपना प्रश्न लिखें...'
                   : 'Ask about PMFBY, premiums, crop loss...'
               }
-              className="flex-1 rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] px-3 py-2 text-sm text-[#24451F] focus:border-[#4F7F2B] focus:bg-white focus:outline-none"
+              className="flex-1 rounded-sm border border-[#C9D8C7] bg-[#FFFFFF]/40 px-3 py-2 text-sm text-[#204B37] placeholder:text-[#5A6B5E] focus:border-[#204B37] focus:bg-[#FFFFFF] focus:outline-none"
             />
             {hasSpeechRec && (
               <button
@@ -575,26 +577,25 @@ export default function DhaanChatbot() {
                 onClick={toggleVoiceInput}
                 title={listening ? 'Stop voice input' : 'Speak question'}
                 aria-label={listening ? 'Stop voice input' : 'Speak question'}
-                className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors shrink-0 ${
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-sm border transition-colors shrink-0 ${
                   listening
-                    ? 'border-[#7D4447] bg-[#F5E9B5] text-[#7D4447]'
-                    : 'border-[#C8D3A8] bg-[#FFF8E5] text-[#4F7F2B] hover:bg-[#F5E9B5]'
+                    ? 'border-[#792E46] bg-[#F3E7EA] text-[#5E2135]'
+                    : 'border-[#C9D8C7] bg-[#FFFFFF]/40 text-[#204B37] hover:bg-[#FFFFFF]'
                 }`}
               >
-                {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                {listening ? <MicOff className="w-4 h-4" strokeWidth={1.5} /> : <Mic className="w-4 h-4" strokeWidth={1.5} />}
               </button>
             )}
             <button
               type="submit"
               disabled={!input.trim() || loading}
               aria-label="Send message"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#4F7F2B] text-white hover:bg-[#3E6621] disabled:opacity-45 transition-colors shrink-0"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[#204B37] text-[#FFFFFF] hover:bg-[#183829] disabled:opacity-45 transition-colors shrink-0"
             >
-              <Send className="w-4 h-4" />
+              <Send className="w-4 h-4" strokeWidth={1.5} />
             </button>
           </form>
-        </aside>
-      )}
+      </OriginAwareMenu>
     </>
   );
 }

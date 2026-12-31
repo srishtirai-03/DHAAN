@@ -1,21 +1,41 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  Search,
   Phone,
   ChevronDown,
   Menu,
   X,
   ExternalLink,
-  Contrast,
   Globe,
   LogIn,
+  Home,
+  Info,
+  Sprout,
+  FileText,
+  BarChart3,
+  FileBarChart2,
+  Handshake,
+  LifeBuoy,
 } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { useAuth } from '../context/AuthContext';
 import { NAV_ITEMS } from '../data/navigation';
 import { OFFICIAL_LINKS } from '../data/officialLinks';
 import { GovLogoPlaceholder, DhaanLogo } from './PortalLogos';
+import SearchExpand from './SearchExpand';
+import { MagneticButton, OriginAwareMenu, SquashToggle } from './MotionPrimitives';
+
+const NAV_ICONS = {
+  home: Home,
+  about: Info,
+  'farmer-corner': Sprout,
+  documents: FileText,
+  dashboard: BarChart3,
+  reports: FileBarChart2,
+  partners: Handshake,
+  related: ExternalLink,
+  help: LifeBuoy,
+};
 
 export default function SiteHeader() {
   const {
@@ -25,7 +45,6 @@ export default function SiteHeader() {
     setFontSize,
     highContrast,
     setHighContrast,
-    setSearchOpen,
     t,
   } = usePortal();
   const { user, homePathForRole } = useAuth();
@@ -72,7 +91,7 @@ export default function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white shadow-sm">
+    <header className="sticky top-0 z-40 w-full bg-[#FFFFFF] border-b border-[#C9D8C7]">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -81,14 +100,14 @@ export default function SiteHeader() {
       <div className="india-accent-bar" aria-hidden="true" />
 
       {/* 1. Utility Strip */}
-      <div className="border-b border-[#A9B77B] bg-[#DCE8C3] text-[#24451F]">
+      <div className="border-b border-[#204B37]/12 bg-[#B8CEB5]/35 text-[#204B37]">
         <div className="portal-container flex flex-wrap items-center justify-between gap-2 py-1.5 text-xs">
           <div className="flex items-center min-w-0">
             <a
               href={OFFICIAL_LINKS.indiaGov}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:underline whitespace-nowrap font-semibold text-[#24451F]"
+              className="hover:underline whitespace-nowrap font-medium tracking-wide text-[#204B37]"
             >
               भारत सरकार | Government of India
             </a>
@@ -97,7 +116,7 @@ export default function SiteHeader() {
           <div className="flex items-center gap-2 sm:gap-3 ml-auto">
             {/* Font size controls */}
             <div
-              className="inline-flex items-center rounded border border-[#A9B77B] bg-white/75 overflow-hidden"
+              className="inline-flex items-center rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] overflow-hidden"
               role="group"
               aria-label="Text size adjustment"
             >
@@ -112,10 +131,10 @@ export default function SiteHeader() {
                   onClick={() => setFontSize(btn.key)}
                   title={btn.title}
                   aria-pressed={fontSize === btn.key}
-                  className={`px-2 py-0.5 font-semibold transition-colors ${
+                  className={`px-2 py-0.5 font-medium transition-colors ${
                     fontSize === btn.key
-                      ? 'bg-[#4F7F2B] text-white'
-                      : 'text-[#24451F] hover:bg-[#E9EFDA]'
+                      ? 'bg-[#204B37] text-[#FFFFFF]'
+                      : 'text-[#204B37] hover:bg-[#FFFFFF]'
                   }`}
                 >
                   {btn.label}
@@ -123,28 +142,23 @@ export default function SiteHeader() {
               ))}
             </div>
 
-            {/* Contrast toggle */}
-            <button
-              type="button"
-              onClick={() => setHighContrast((prev) => !prev)}
-              aria-pressed={highContrast}
-              title="Toggle high contrast"
-              className={`hidden sm:inline-flex items-center gap-1 rounded border px-2 py-0.5 transition-colors ${
-                highContrast
-                  ? 'border-[#4F7F2B] bg-[#4F7F2B] text-white font-semibold'
-                  : 'border-[#A9B77B] bg-white/75 text-[#24451F] hover:bg-[#E9EFDA]'
-              }`}
-            >
-              <Contrast className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden lg:inline">Contrast</span>
-            </button>
+            {/* Contrast Toggle Squash */}
+            <div className="hidden sm:inline-flex items-center gap-1.5 rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-2 py-0.5 text-[#204B37]">
+              <SquashToggle
+                size="sm"
+                checked={highContrast}
+                onChange={setHighContrast}
+                ariaLabel="Toggle high contrast"
+                label="Contrast"
+              />
+            </div>
 
             {/* Language Selector */}
             <div
-              className="inline-flex items-center gap-1 rounded border border-[#A9B77B] bg-white/75 px-1.5 py-0.5"
+              className="inline-flex items-center gap-1 rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-1.5 py-0.5"
               aria-label="Language selector"
             >
-              <Globe className="w-3.5 h-3.5 text-[#4F7F2B]" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 text-[#204B37]" strokeWidth={1.5} aria-hidden="true" />
               <label htmlFor="lang-select" className="sr-only">
                 Select language
               </label>
@@ -152,19 +166,19 @@ export default function SiteHeader() {
                 id="lang-select"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-[#24451F] focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-medium text-[#204B37] focus:outline-none cursor-pointer"
               >
-                <option value="en" className="text-[#24451F]">English</option>
-                <option value="hi" className="text-[#24451F]">हिन्दी</option>
+                <option value="en" className="text-[#204B37]">English</option>
+                <option value="hi" className="text-[#204B37]">हिन्दी</option>
               </select>
             </div>
 
             {/* Contact / Help */}
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center gap-1 text-[#24451F] hover:text-[#4F7F2B] font-semibold transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 text-[#204B37] hover:text-[#204B37] font-medium transition-colors pl-2 border-l border-[#204B37]/15"
             >
-              <Phone className="w-3.5 h-3.5 text-[#4F7F2B]" aria-hidden="true" />
+              <Phone className="w-3.5 h-3.5 text-[#792E46]" strokeWidth={1.5} aria-hidden="true" />
               <span>{language === 'hi' ? 'सहायता' : 'Help'} 14447</span>
             </Link>
           </div>
@@ -172,45 +186,36 @@ export default function SiteHeader() {
       </div>
 
       {/* 2. Main Branding Header */}
-      <div className="border-b border-[#C8D3A8] bg-[#FFF8E5]">
-        <div className="portal-container flex items-center justify-between gap-4 py-3">
+      <div className="border-b border-[#204B37]/12 bg-[#FFFFFF]">
+        <div className="portal-container flex items-center justify-between gap-4 py-3.5">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group">
             <GovLogoPlaceholder />
-            <div className="hidden sm:block h-11 w-px bg-[#C8D3A8]" aria-hidden="true" />
+            <div className="hidden sm:block h-10 w-px bg-[#204B37]/15" aria-hidden="true" />
             <DhaanLogo />
             <div className="min-w-0">
-              <h1 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight leading-none text-[#24451F] group-hover:text-[#4F7F2B] transition-colors">
+              <h1 className="font-serif-editorial text-2xl sm:text-[1.75rem] font-semibold tracking-tight leading-none text-[#204B37] group-hover:text-[#204B37] transition-colors">
                 DHAAN
               </h1>
-              <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#24451F] leading-snug">
+              <p className="mt-1 text-[11px] sm:text-xs font-normal tracking-wide text-[#204B37]/80 leading-snug">
                 Data-driven Holistic Agricultural Analytics Network
               </p>
-              <p className="text-[11px] sm:text-xs font-medium text-[#4F7F2B] leading-snug">
+              <p className="text-[11px] sm:text-xs font-medium text-[#204B37] leading-snug">
                 किसान का विश्वास, विज्ञान का साथ।
               </p>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#24451F]/35 bg-white px-2.5 sm:px-3 py-2 text-sm text-[#24451F] hover:border-[#4F7F2B] hover:bg-[#E9EFDA] transition-colors"
-              aria-label="Open portal search"
-            >
-              <Search className="w-4 h-4 text-[#4F7F2B]" aria-hidden="true" />
-              <span className="hidden md:inline font-medium">
-                {language === 'hi' ? 'खोजें...' : 'Search'}
-              </span>
-            </button>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <SearchExpand />
 
-            <Link
+            <MagneticButton
+              as={Link}
               to={user ? homePathForRole(user.role) : '/auth'}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#4F7F2B] px-3.5 py-2 text-sm font-bold text-[#FFFFFF] hover:bg-[#3E6621] transition-colors shadow-xs"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-sm bg-[#204B37] px-4 py-2 text-xs sm:text-sm font-medium tracking-wide text-[#FFFFFF] hover:bg-[#183829] transition-colors"
             >
-              <LogIn className="w-4 h-4" aria-hidden="true" />
+              <LogIn className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               <span>{user ? (language === 'hi' ? 'मेरा पोर्टल' : 'My Portal') : (language === 'hi' ? 'पोर्टल लॉगिन' : 'Portal Login')}</span>
-            </Link>
+            </MagneticButton>
 
             <button
               type="button"
@@ -218,9 +223,9 @@ export default function SiteHeader() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex lg:hidden items-center justify-center rounded-lg border border-[#C8D3A8] p-2 text-[#24451F] hover:bg-[#E9EFDA] transition-colors"
+              className="inline-flex lg:hidden items-center justify-center rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-2 text-[#204B37] hover:bg-[#FFFFFF] transition-colors"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
             </button>
           </div>
         </div>
@@ -230,14 +235,15 @@ export default function SiteHeader() {
       <nav
         ref={navRef}
         aria-label="Primary navigation"
-        className="hidden lg:block border-b border-[#A9B77B] bg-[#F5E9B5]"
+        className="hidden lg:block bg-[#FFFFFF]"
       >
         <div className="portal-container">
-          <ul className="flex items-center gap-0.5">
+          <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const hasChildren = Boolean(item.children?.length);
               const isOpen = openDropdown === item.id;
               const isActive = isNavItemActive(item);
+              const NavIcon = NAV_ICONS[item.id] || Info;
 
               return (
                 <li
@@ -252,33 +258,40 @@ export default function SiteHeader() {
                       onClick={() => setOpenDropdown(isOpen ? null : item.id)}
                       aria-expanded={isOpen}
                       aria-haspopup="true"
-                      className={`inline-flex items-center gap-1 px-2.5 xl:px-3 py-3 text-[13px] xl:text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-3 text-[12px] xl:text-[13px] tracking-wide whitespace-nowrap border-b-2 transition-colors ${
                         isActive
-                          ? 'border-[#4F7F2B] bg-[#8DBB55] text-[#24451F]'
-                          : 'border-transparent text-[#24451F] hover:bg-[#FFF8E5]/85 hover:text-[#4F7F2B]'
+                          ? 'border-[#792E46] bg-[#B8CEB5]/45 text-[#204B37] font-semibold'
+                          : 'border-transparent text-[#204B37] font-medium hover:bg-[#B8CEB5]/25 hover:border-[#6F9272]'
                       }`}
                     >
+                      <NavIcon className="w-3.5 h-3.5 shrink-0 opacity-75" strokeWidth={1.5} aria-hidden="true" />
                       <span>{t(item.label)}</span>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                        className={`w-3.5 h-3.5 transition-transform opacity-70 ${isOpen ? 'rotate-180' : ''}`}
+                        strokeWidth={1.5}
                         aria-hidden="true"
                       />
                     </button>
                   ) : (
                     <NavLink
                       to={item.path}
-                      className={`inline-flex items-center px-2.5 xl:px-3 py-3 text-[13px] xl:text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-3 text-[12px] xl:text-[13px] tracking-wide whitespace-nowrap border-b-2 transition-colors ${
                         isActive
-                          ? 'border-[#4F7F2B] bg-[#8DBB55] text-[#24451F]'
-                          : 'border-transparent text-[#24451F] hover:bg-[#FFF8E5]/85 hover:text-[#4F7F2B]'
+                          ? 'border-[#792E46] bg-[#B8CEB5]/45 text-[#204B37] font-semibold'
+                          : 'border-transparent text-[#204B37] font-medium hover:bg-[#B8CEB5]/25 hover:border-[#6F9272]'
                       }`}
                     >
-                      {t(item.label)}
+                      <NavIcon className="w-3.5 h-3.5 shrink-0 opacity-75" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{t(item.label)}</span>
                     </NavLink>
                   )}
 
-                  {hasChildren && isOpen && (
-                    <div className="absolute left-0 top-full z-50 min-w-[230px] rounded-b-lg border border-t-0 border-[#C8D3A8] bg-white py-1.5 shadow-lg">
+                  {hasChildren && (
+                    <OriginAwareMenu
+                      open={isOpen}
+                      origin="top-left"
+                      className="absolute left-0 top-full z-50 min-w-[235px] rounded-b-sm border border-[#C9D8C7] border-t-0 bg-[#FFFFFF] py-1.5"
+                    >
                       {item.children.map((sub) =>
                         sub.external ? (
                           <a
@@ -286,23 +299,23 @@ export default function SiteHeader() {
                             href={sub.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-between gap-2 px-4 py-2 text-sm text-[#24451F] hover:bg-[#E9EFDA] hover:text-[#24451F] transition-colors"
+                            className="flex items-center justify-between gap-2 px-4 py-2 text-sm text-[#204B37] hover:bg-[#FFFFFF]/60 hover:text-[#204B37] transition-colors"
                           >
                             <span>{t(sub.label)}</span>
-                            <ExternalLink className="w-3.5 h-3.5 text-[#4D6648] shrink-0" aria-hidden="true" />
+                            <ExternalLink className="w-3.5 h-3.5 text-[#6F9272] shrink-0" strokeWidth={1.5} aria-hidden="true" />
                           </a>
                         ) : (
                           <Link
                             key={t(sub.label)}
                             to={sub.path}
                             onClick={() => setOpenDropdown(null)}
-                            className="block px-4 py-2 text-sm text-[#24451F] hover:bg-[#E9EFDA] hover:text-[#24451F] transition-colors"
+                            className="block px-4 py-2 text-sm text-[#204B37] hover:bg-[#FFFFFF]/60 hover:text-[#204B37] transition-colors"
                           >
                             {t(sub.label)}
                           </Link>
                         )
                       )}
-                    </div>
+                    </OriginAwareMenu>
                   )}
                 </li>
               );
@@ -316,12 +329,13 @@ export default function SiteHeader() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="lg:hidden border-b border-[#C8D3A8] bg-white max-h-[75vh] overflow-y-auto"
+          className="lg:hidden border-t border-[#C9D8C7] bg-[#FFFFFF] max-h-[75vh] overflow-y-auto"
         >
-          <ul className="divide-y divide-[#E9EFDA]">
+          <ul className="divide-y divide-[#C9D8C7]/60">
             {NAV_ITEMS.map((item) => {
               const hasChildren = Boolean(item.children?.length);
               const expanded = mobileExpanded === item.id;
+              const NavIcon = NAV_ICONS[item.id] || Info;
               return (
                 <li key={item.id}>
                   {hasChildren ? (
@@ -330,16 +344,20 @@ export default function SiteHeader() {
                         type="button"
                         onClick={() => setMobileExpanded(expanded ? null : item.id)}
                         aria-expanded={expanded}
-                        className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-[#24451F] hover:bg-[#E9EFDA]"
+                        className="flex w-full items-center justify-between px-4 py-3 text-sm font-medium text-[#204B37] hover:bg-[#FFFFFF]/50"
                       >
-                        <span>{t(item.label)}</span>
+                        <span className="inline-flex items-center gap-2.5">
+                          <NavIcon className="w-4 h-4 text-[#204B37] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                          <span>{t(item.label)}</span>
+                        </span>
                         <ChevronDown
                           className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180' : ''}`}
+                          strokeWidth={1.5}
                           aria-hidden="true"
                         />
                       </button>
                       {expanded && (
-                        <ul className="bg-[#FFF8E5] py-1">
+                        <ul className="bg-[#FFFFFF]/40 py-1 border-t border-[#C9D8C7]/50">
                           {item.children.map((sub) => (
                             <li key={t(sub.label)}>
                               {sub.external ? (
@@ -347,15 +365,15 @@ export default function SiteHeader() {
                                   href={sub.href}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="flex items-center justify-between px-7 py-2.5 text-sm text-[#24451F] hover:bg-[#E9EFDA]"
+                                  className="flex items-center justify-between px-7 py-2.5 text-sm text-[#204B37] hover:bg-[#FFFFFF]"
                                 >
                                   <span>{t(sub.label)}</span>
-                                  <ExternalLink className="w-3.5 h-3.5 text-[#4D6648]" />
+                                  <ExternalLink className="w-3.5 h-3.5 text-[#6F9272]" strokeWidth={1.5} />
                                 </a>
                               ) : (
                                 <Link
                                   to={sub.path}
-                                  className="block px-7 py-2.5 text-sm text-[#24451F] hover:bg-[#E9EFDA]"
+                                  className="block px-7 py-2.5 text-sm text-[#204B37] hover:bg-[#FFFFFF]"
                                 >
                                   {t(sub.label)}
                                 </Link>
@@ -369,26 +387,27 @@ export default function SiteHeader() {
                     <NavLink
                       to={item.path}
                       className={({ isActive }) =>
-                        `block px-4 py-3 text-sm font-semibold ${
+                        `flex items-center gap-2.5 px-4 py-3 text-sm font-medium ${
                           isActive
-                            ? 'bg-[#8DBB55] text-[#24451F]'
-                            : 'text-[#24451F] hover:bg-[#F5E9B5]'
+                            ? 'bg-[#FFFFFF] text-[#204B37] font-semibold'
+                            : 'text-[#204B37] hover:bg-[#FFFFFF]/50'
                         }`
                       }
                     >
-                      {t(item.label)}
+                      <NavIcon className="w-4 h-4 text-[#204B37] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{t(item.label)}</span>
                     </NavLink>
                   )}
                 </li>
               );
             })}
           </ul>
-          <div className="p-4 border-t border-[#C8D3A8] bg-[#FFF8E5]">
+          <div className="p-4 border-t border-[#C9D8C7] bg-[#FFFFFF]">
             <Link
               to="/contact"
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#4F7F2B] px-4 py-2.5 text-sm font-semibold text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-sm bg-[#204B37] px-4 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#183829] transition-colors"
             >
-              <Phone className="w-4 h-4" aria-hidden="true" />
+              <Phone className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               <span>Krishi Rakshak Helpline: 14447</span>
             </Link>
           </div>

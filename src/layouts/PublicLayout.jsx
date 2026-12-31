@@ -20,7 +20,7 @@ export default function PublicLayout() {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF8E5] text-[#24451F]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#204B37]">
       <SiteHeader />
       <main id="main-content" className="flex-1">
         <Outlet />

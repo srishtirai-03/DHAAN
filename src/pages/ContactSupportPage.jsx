@@ -7,6 +7,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { FarmerPictogram, VoiceSpeakButton } from '../components/VisualAssist';
 import { OFFICIAL_LINKS } from '../data/officialLinks';
 
 export default function ContactSupportPage() {
@@ -14,61 +15,70 @@ export default function ContactSupportPage() {
     <div>
       <Breadcrumbs items={[{ label: 'Contact & Grievance Support' }]} />
 
-      <section className="border-b border-[#A9B77B] bg-[#E9EFDA] text-[#24451F] py-10">
+      <section className="border-b border-[#204B37]/15 bg-[#FFFFFF] text-[#204B37] py-12 sm:py-16">
         <div className="portal-container flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#4F7F2B]">
-              Krishi Rakshak Portal & Helpline (KRPH)
-            </p>
-            <h1 className="mt-1 text-3xl sm:text-4xl font-bold">
+            <div className="flex items-center gap-3 mb-2">
+              <FarmerPictogram kind="phone" size="sm" />
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#204B37]">
+                Krishi Rakshak Portal & Helpline (KRPH)
+              </p>
+            </div>
+            <h1 className="mt-2 font-serif-editorial text-4xl sm:text-5xl font-normal leading-[1.08] tracking-tight">
               Contact & Grievance Support
             </h1>
-            <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#3D5938]">
+            <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#204B37]/70">
               Reach official farmer support channels directly via toll-free helpline 14447,
               WhatsApp Chatbot, KRPH portal, or the official Contact directory.
             </p>
           </div>
-          <a
-            href={OFFICIAL_LINKS.krph}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#8DBB55] px-4 py-2.5 text-sm font-bold text-[#24451F] hover:bg-[#7AA845] shrink-0"
-          >
-            <span>Open Official KRPH Portal</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <VoiceSpeakButton
+              textEn="Contact and Support. Call the free Krishi Rakshak Helpline number 14447 for any crop insurance question, crop loss report, or complaint. You can also message the official WhatsApp number 7065514447."
+              textHi="संपर्क और सहायता। किसी भी फसल बीमा जानकारी, नुकसान की सूचना या शिकायत के लिए टोल-फ्री कृषि रक्षक हेल्पलाइन नंबर 14447 पर कॉल करें। आप व्हाट्सएप नंबर 7065514447 पर भी संदेश भेज सकते हैं।"
+            />
+            <a
+              href={OFFICIAL_LINKS.krph}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm bg-[#204B37] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#183829] shrink-0"
+            >
+              <span>Open Official KRPH Portal</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </section>
 
       <div className="portal-container py-10 space-y-8">
         {/* Helpline Highlight Cards */}
         <section id="helpline" className="scroll-mt-32 grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="rounded-xl border border-[#4F7F2B]/40 bg-[#F5E9B5] p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#E9EFDA] text-[#4F7F2B]">
+          <div className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-6">
+            <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-[#FFFFFF] text-[#204B37]">
               <Phone className="w-5 h-5" />
             </div>
-            <h2 className="mt-4 text-lg font-bold text-[#24451F]">Krishi Rakshak Helpline</h2>
+            <h2 className="mt-4 text-lg font-bold text-[#204B37]">Krishi Rakshak Helpline</h2>
             <a
               href={`tel:${OFFICIAL_LINKS.helplineNumber}`}
-              className="mt-1 block text-3xl font-bold text-[#4F7F2B] hover:underline tabular-nums"
+              className="mt-1 block text-3xl font-bold text-[#204B37] hover:underline tabular-nums"
             >
               14447
             </a>
-            <p className="mt-2 text-xs text-[#4D6648] leading-relaxed">
+            <p className="mt-2 text-xs text-[#204B37]/70 leading-relaxed">
               National toll-free helpline for crop insurance inquiries, 72-hour crop-loss
               intimations, and official grievance registration.
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#C8D3A8] bg-white p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F5E9B5] text-[#4F7F2B]">
+          <div className="rounded-sm border border-[#C9D8C7] bg-white p-6">
+            <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-[#FFFFFF] text-[#204B37]">
               <MessageCircle className="w-5 h-5" />
             </div>
-            <h2 className="mt-4 text-lg font-bold text-[#24451F]">WhatsApp Support Chatbot</h2>
-            <p className="mt-1 text-xl font-bold text-[#24451F] tabular-nums">
+            <h2 className="mt-4 text-lg font-bold text-[#204B37]">WhatsApp Support Chatbot</h2>
+            <p className="mt-1 font-serif-editorial text-2xl font-normal text-[#204B37] tabular-nums">
               +91 {OFFICIAL_LINKS.whatsappNumber}
             </p>
-            <p className="mt-2 text-xs text-[#4D6648] leading-relaxed">
+            <p className="mt-2 text-xs text-[#204B37]/70 leading-relaxed">
               Official automated messaging channel for policy lookup guidance, application status
               help, and grievance support.
             </p>
@@ -76,20 +86,20 @@ export default function ContactSupportPage() {
               href={OFFICIAL_LINKS.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#4F7F2B] hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#204B37] hover:underline"
             >
               <span>Open Official WhatsApp Bot</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          <div className="rounded-xl border border-[#C8D3A8] bg-white p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F5E9B5] text-[#4F7F2B]">
+          <div className="rounded-sm border border-[#C9D8C7] bg-white p-6">
+            <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-[#FFFFFF] text-[#204B37]">
               <Mail className="w-5 h-5" />
             </div>
-            <h2 className="mt-4 text-lg font-bold text-[#24451F]">Official Contact Page</h2>
-            <p className="mt-1 text-sm font-bold text-[#24451F]">pmfby.gov.in/contact</p>
-            <p className="mt-2 text-xs text-[#4D6648] leading-relaxed">
+            <h2 className="mt-4 text-lg font-bold text-[#204B37]">Official Contact Page</h2>
+            <p className="mt-1 text-sm font-bold text-[#204B37]">pmfby.gov.in/contact</p>
+            <p className="mt-2 text-xs text-[#204B37]/70 leading-relaxed">
               Access official Ministry of Agriculture & Farmers Welfare office contacts, nodal
               officers, and portal helpdesk details.
             </p>
@@ -97,7 +107,7 @@ export default function ContactSupportPage() {
               href={OFFICIAL_LINKS.contact}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#4F7F2B] hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#204B37] hover:underline"
             >
               <span>Open Official Contact Page</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -107,9 +117,9 @@ export default function ContactSupportPage() {
 
         {/* Official Grievance & Escalation Links */}
         <section id="grievance" className="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 rounded-xl border border-[#C8D3A8] bg-white p-6 space-y-4">
-            <h2 className="text-xl font-bold text-[#24451F] flex items-center gap-2 border-b border-[#F5E9B5] pb-3">
-              <Headset className="w-5 h-5 text-[#4F7F2B]" />
+          <div className="lg:col-span-7 rounded-sm border border-[#C9D8C7] bg-white p-6 space-y-4">
+            <h2 className="font-serif-editorial text-2xl font-normal text-[#204B37] flex items-center gap-2 border-b border-[#C9D8C7]/60 pb-3">
+              <Headset className="w-5 h-5 text-[#204B37]" />
               Official Grievance & Issue Portals
             </h2>
             <div className="space-y-3">
@@ -146,25 +156,25 @@ export default function ContactSupportPage() {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start justify-between gap-3 rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] p-4 hover:border-[#4F7F2B] hover:bg-[#F5E9B5] transition-colors"
+                    className="flex items-start justify-between gap-3 rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-4 hover:border-[#204B37] hover:bg-[#FFFFFF] transition-colors"
                   >
                     <div className="flex items-start gap-3">
-                      <Icon className="w-5 h-5 text-[#4F7F2B] shrink-0 mt-0.5" />
+                      <Icon className="w-5 h-5 text-[#204B37] shrink-0 mt-0.5" />
                       <div>
-                        <h3 className="text-sm font-bold text-[#24451F]">{item.title}</h3>
-                        <p className="mt-0.5 text-xs text-[#4D6648]">{item.desc}</p>
+                        <h3 className="text-sm font-bold text-[#204B37]">{item.title}</h3>
+                        <p className="mt-0.5 text-xs text-[#204B37]/70">{item.desc}</p>
                       </div>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-[#4F7F2B] shrink-0 mt-0.5" />
+                    <ExternalLink className="w-4 h-4 text-[#204B37] shrink-0 mt-0.5" />
                   </a>
                 );
               })}
             </div>
           </div>
 
-          <aside className="lg:col-span-5 rounded-xl border border-[#C8D3A8] bg-white p-6 space-y-4">
-            <h2 className="text-lg font-bold text-[#24451F]">Grievance Escalation Levels</h2>
-            <ol className="space-y-3 text-sm text-[#24451F]">
+          <aside className="lg:col-span-5 rounded-sm border border-[#C9D8C7] bg-white p-6 space-y-4">
+            <h2 className="text-lg font-bold text-[#204B37]">Grievance Escalation Levels</h2>
+            <ol className="space-y-3 text-sm text-[#204B37]">
               {[
                 {
                   step: 'Level 1',
@@ -182,10 +192,10 @@ export default function ContactSupportPage() {
                   text: 'Unresolved matters escalate to the District Level Grievance Redressal Committee (DGRC) and State Level Committee (SGRC).',
                 },
               ].map((l) => (
-                <li key={l.step} className="rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] p-3.5">
-                  <span className="text-[11px] font-bold uppercase text-[#4F7F2B]">{l.step}</span>
-                  <h3 className="text-sm font-bold text-[#24451F]">{l.title}</h3>
-                  <p className="mt-1 text-xs text-[#4D6648] leading-relaxed">{l.text}</p>
+                <li key={l.step} className="rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-3.5">
+                  <span className="text-[11px] font-bold uppercase text-[#204B37]">{l.step}</span>
+                  <h3 className="text-sm font-bold text-[#204B37]">{l.title}</h3>
+                  <p className="mt-1 text-xs text-[#204B37]/70 leading-relaxed">{l.text}</p>
                 </li>
               ))}
             </ol>

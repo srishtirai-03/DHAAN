@@ -9,6 +9,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { GlideTabs } from '../components/MotionPrimitives';
+import { VoiceSpeakButton } from '../components/VisualAssist';
 import { OFFICIAL_LINKS } from '../data/officialLinks';
 
 const FAQS = [
@@ -59,29 +61,35 @@ export default function HelpFaqPage() {
     <div>
       <Breadcrumbs items={[{ label: 'Help & FAQs' }]} />
 
-      <section className="border-b border-[#A9B77B] bg-[#E9EFDA] text-[#24451F] py-10">
+      <section className="border-b border-[#204B37]/15 bg-[#FFFFFF] text-[#204B37] py-12 sm:py-16">
         <div className="portal-container flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#4F7F2B]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#204B37]">
               Support, Learning & Official Policies
             </p>
-            <h1 className="mt-1 text-3xl sm:text-4xl font-bold">
+            <h1 className="mt-2 font-serif-editorial text-4xl sm:text-5xl font-normal leading-[1.08] tracking-tight">
               Help, FAQs & Learning Resources
             </h1>
-            <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#3D5938]">
+            <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#204B37]/70">
               Find clear answers to common crop insurance questions, access official tutorials and
               the PMFBY Learning Management System, and review official policy documents.
             </p>
           </div>
-          <a
-            href={OFFICIAL_LINKS.faq}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#8DBB55] px-4 py-2.5 text-sm font-bold text-[#24451F] hover:bg-[#7AA845] shrink-0"
-          >
-            <span>Official PMFBY FAQs</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <VoiceSpeakButton
+              textEn="Help and Frequently Asked Questions. Tap any question below to see the answer about who can enroll, how much premium you pay, and how to report crop loss within 72 hours."
+              textHi="सहायता और अक्सर पूछे जाने वाले प्रश्न। कौन बीमा करा सकता है, प्रीमियम कितना है और 72 घंटे में नुकसान की सूचना कैसे दें — यह जानने के लिए नीचे किसी भी प्रश्न पर दबाएं।"
+            />
+            <a
+              href={OFFICIAL_LINKS.faq}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm bg-[#204B37] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#183829] shrink-0"
+            >
+              <span>Official PMFBY FAQs</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -89,46 +97,37 @@ export default function HelpFaqPage() {
         {/* Searchable FAQs */}
         <section className="space-y-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold text-[#24451F]">Frequently Asked Questions</h2>
+            <h2 className="text-2xl font-bold text-[#204B37]">Frequently Asked Questions</h2>
             <div className="relative w-full md:w-80">
               <label htmlFor="faq-search" className="sr-only">
                 Search FAQs
               </label>
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4D6648]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#204B37]/70" />
               <input
                 id="faq-search"
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions..."
-                className="w-full rounded-lg border border-[#C8D3A8] bg-white pl-9 pr-3 py-2 text-sm"
+                className="w-full rounded-sm border border-[#C9D8C7] bg-white pl-9 pr-3 py-2 text-sm"
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => {
-                  setCategory(cat);
-                  setOpenIdx(0);
-                }}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  category === cat
-                    ? 'border-[#4F7F2B] bg-[#8DBB55] text-[#24451F] font-bold'
-                    : 'border-[#C8D3A8] bg-white text-[#24451F] hover:bg-[#F5E9B5]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          <GlideTabs
+            ariaLabel="FAQ Categories"
+            variant="pills"
+            value={category}
+            onChange={(cat) => {
+              setCategory(cat);
+              setOpenIdx(0);
+            }}
+            items={CATEGORIES.map((cat) => ({ id: cat, label: cat }))}
+          />
 
           <div className="space-y-3">
             {filteredFaqs.length === 0 ? (
-              <div className="rounded-xl border border-[#C8D3A8] bg-white p-8 text-center text-sm text-[#4D6648]">
+              <div className="rounded-sm border border-[#C9D8C7] bg-white p-8 text-center text-sm text-[#204B37]/70">
                 No FAQs matched your search.
               </div>
             ) : (
@@ -137,28 +136,28 @@ export default function HelpFaqPage() {
                 return (
                   <div
                     key={item.q}
-                    className="rounded-xl border border-[#C8D3A8] bg-white overflow-hidden"
+                    className="rounded-sm border border-[#C9D8C7] bg-white overflow-hidden"
                   >
                     <button
                       type="button"
                       onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left hover:bg-[#FFF8E5] transition-colors"
+                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left hover:bg-[#FFFFFF] transition-colors"
                     >
                       <div>
-                        <span className="inline-block rounded bg-[#F5E9B5] px-2 py-0.5 text-[10px] font-bold uppercase text-[#24451F] mb-1">
+                        <span className="inline-block rounded bg-[#B8CEB5] px-2 py-0.5 text-[10px] font-bold uppercase text-[#204B37] mb-1">
                           {item.category}
                         </span>
-                        <p className="text-sm sm:text-base font-bold text-[#24451F]">{item.q}</p>
+                        <p className="text-sm sm:text-base font-bold text-[#204B37]">{item.q}</p>
                       </div>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#4F7F2B] shrink-0 transition-transform ${
+                        className={`w-5 h-5 text-[#204B37] shrink-0 transition-transform ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="border-t border-[#F5E9B5] bg-[#FFF8E5] px-5 py-4 text-sm leading-relaxed text-[#24451F]">
+                      <div className="border-t border-[#C9D8C7]/60 bg-[#FFFFFF] px-5 py-4 text-sm leading-relaxed text-[#204B37]">
                         {item.a}
                       </div>
                     )}
@@ -170,14 +169,14 @@ export default function HelpFaqPage() {
         </section>
 
         {/* Learning Management System (LMS) */}
-        <section id="learning" className="scroll-mt-32 rounded-xl border border-[#C8D3A8] bg-[#F5E9B5] p-6 sm:p-7 space-y-5">
+        <section id="learning" className="scroll-mt-32 rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] p-6 sm:p-7 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-2xl font-bold text-[#24451F] flex items-center gap-2">
-                <GraduationCap className="w-6 h-6 text-[#4F7F2B]" />
+              <h2 className="text-2xl font-bold text-[#204B37] flex items-center gap-2">
+                <GraduationCap className="w-6 h-6 text-[#204B37]" />
                 Learning Management System (LMS) & Official Tutorials
               </h2>
-              <p className="mt-1 text-sm text-[#4D6648]">
+              <p className="mt-1 text-sm text-[#204B37]/70">
                 Role-based e-learning modules and downloadable manuals published by PMFBY.
               </p>
             </div>
@@ -185,7 +184,7 @@ export default function HelpFaqPage() {
               href={OFFICIAL_LINKS.lms}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F7F2B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#3E6621] shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-[#204B37] px-4 py-2 text-xs font-semibold text-white hover:bg-[#183829] shrink-0"
             >
               <span>Open Official LMS</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -215,17 +214,17 @@ export default function HelpFaqPage() {
                 href={mod.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-[#C8D3A8] bg-white p-4 hover:border-[#4F7F2B] transition-colors flex flex-col justify-between"
+                className="rounded-sm border border-[#C9D8C7] bg-white p-4 hover:border-[#204B37] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-[#4F7F2B] mb-2">
+                  <div className="flex items-center gap-2 text-[#204B37] mb-2">
                     <PlayCircle className="w-4 h-4" />
                     <span className="text-xs font-semibold">Official PDF</span>
                   </div>
-                  <h3 className="text-sm font-bold text-[#24451F]">{mod.title}</h3>
-                  <p className="mt-1.5 text-xs text-[#4D6648] leading-relaxed">{mod.desc}</p>
+                  <h3 className="text-sm font-bold text-[#204B37]">{mod.title}</h3>
+                  <p className="mt-1.5 text-xs text-[#204B37]/70 leading-relaxed">{mod.desc}</p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#4F7F2B]">
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#204B37]">
                   <span>Download Manual</span>
                   <ExternalLink className="w-3 h-3" />
                 </span>
@@ -235,9 +234,9 @@ export default function HelpFaqPage() {
         </section>
 
         {/* Official Policies */}
-        <section id="policies" className="scroll-mt-32 rounded-xl border border-[#C8D3A8] bg-white p-6 sm:p-7 space-y-4">
-          <h2 className="text-xl font-bold text-[#24451F] flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#4F7F2B]" />
+        <section id="policies" className="scroll-mt-32 rounded-sm border border-[#C9D8C7] bg-white p-6 sm:p-7 space-y-4">
+          <h2 className="font-serif-editorial text-2xl font-normal text-[#204B37] flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-[#204B37]" />
             Official Policies & Accessibility
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -254,18 +253,18 @@ export default function HelpFaqPage() {
                 href={pol.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-lg border border-[#C8D3A8] bg-[#FFF8E5] px-4 py-3 text-sm font-semibold text-[#24451F] hover:border-[#4F7F2B] hover:bg-[#F5E9B5]"
+                className="flex items-center justify-between rounded-sm border border-[#C9D8C7] bg-[#FFFFFF] px-4 py-3 text-sm font-semibold text-[#204B37] hover:border-[#204B37] hover:bg-[#FFFFFF]"
               >
                 <span>{pol.label}</span>
-                <ExternalLink className="w-4 h-4 text-[#4F7F2B] shrink-0" />
+                <ExternalLink className="w-4 h-4 text-[#204B37] shrink-0" />
               </a>
             ))}
           </div>
         </section>
 
         {/* Portal Sitemap */}
-        <section id="sitemap" className="scroll-mt-32 rounded-xl border border-[#C8D3A8] bg-white p-6">
-          <h2 className="text-xl font-bold text-[#24451F] mb-4">Sitemap</h2>
+        <section id="sitemap" className="scroll-mt-32 rounded-sm border border-[#C9D8C7] bg-white p-6">
+          <h2 className="font-serif-editorial text-2xl font-normal text-[#204B37] mb-4">Sitemap</h2>
           <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-sm">
             {[
               { label: 'Home', to: '/' },
@@ -284,7 +283,7 @@ export default function HelpFaqPage() {
               <li key={s.to}>
                 <Link
                   to={s.to}
-                  className="text-[#4F7F2B] font-medium hover:underline hover:text-[#24451F]"
+                  className="text-[#204B37] font-medium hover:underline hover:text-[#204B37]"
                 >
                   {s.label}
                 </Link>
